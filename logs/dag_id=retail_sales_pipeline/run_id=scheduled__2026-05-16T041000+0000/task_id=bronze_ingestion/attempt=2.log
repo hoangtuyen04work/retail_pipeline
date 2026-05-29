@@ -1,0 +1,403 @@
+[2026-05-16T04:18:10.440+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-16T04:18:10.460+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-16T04:10:00+00:00 [queued]>
+[2026-05-16T04:18:10.471+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-16T04:10:00+00:00 [queued]>
+[2026-05-16T04:18:10.473+0000] {taskinstance.py:2866} INFO - Starting attempt 2 of 2
+[2026-05-16T04:18:10.488+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): bronze_ingestion> on 2026-05-16 04:10:00+00:00
+[2026-05-16T04:18:10.494+0000] {standard_task_runner.py:72} INFO - Started process 198 to run task
+[2026-05-16T04:18:10.497+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'bronze_ingestion', 'scheduled__2026-05-16T04:10:00+00:00', '--job-id', '40', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpq8u6etoi']
+[2026-05-16T04:18:10.499+0000] {standard_task_runner.py:105} INFO - Job 40: Subtask bronze_ingestion
+[2026-05-16T04:18:10.548+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-16T04:10:00+00:00 [running]> on host 47e8403c9c56
+[2026-05-16T04:18:10.623+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='bronze_ingestion' AIRFLOW_CTX_EXECUTION_DATE='2026-05-16T04:10:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-16T04:10:00+00:00'
+[2026-05-16T04:18:10.624+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-16T04:18:10.637+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-16T04:18:10.640+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py
+[2026-05-16T04:18:10.652+0000] {spark_submit.py:536} INFO - /opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+[2026-05-16T04:18:12.427+0000] {spark_submit.py:536} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-05-16T04:18:12.520+0000] {spark_submit.py:536} INFO - Ivy Default Cache set to: /home/airflow/.ivy2/cache
+[2026-05-16T04:18:12.522+0000] {spark_submit.py:536} INFO - The jars for the packages stored in: /home/airflow/.ivy2/jars
+[2026-05-16T04:18:12.527+0000] {spark_submit.py:536} INFO - org.apache.hadoop#hadoop-aws added as a dependency
+[2026-05-16T04:18:12.529+0000] {spark_submit.py:536} INFO - com.amazonaws#aws-java-sdk-bundle added as a dependency
+[2026-05-16T04:18:12.530+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-05-16T04:18:12.532+0000] {spark_submit.py:536} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-07bb966f-5f75-4604-ad20-f113a0eb6dc1;1.0
+[2026-05-16T04:18:12.533+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-16T04:18:12.730+0000] {spark_submit.py:536} INFO - found org.apache.hadoop#hadoop-aws;3.3.4 in central
+[2026-05-16T04:18:12.769+0000] {spark_submit.py:536} INFO - found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+[2026-05-16T04:18:12.819+0000] {spark_submit.py:536} INFO - found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+[2026-05-16T04:18:12.853+0000] {spark_submit.py:536} INFO - found io.delta#delta-spark_2.12;3.1.0 in central
+[2026-05-16T04:18:12.872+0000] {spark_submit.py:536} INFO - found io.delta#delta-storage;3.1.0 in central
+[2026-05-16T04:18:12.887+0000] {spark_submit.py:536} INFO - found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-05-16T04:18:12.917+0000] {spark_submit.py:536} INFO - :: resolution report :: resolve 372ms :: artifacts dl 16ms
+[2026-05-16T04:18:12.919+0000] {spark_submit.py:536} INFO - :: modules in use:
+[2026-05-16T04:18:12.922+0000] {spark_submit.py:536} INFO - com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+[2026-05-16T04:18:12.925+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12;3.1.0 from central in [default]
+[2026-05-16T04:18:12.928+0000] {spark_submit.py:536} INFO - io.delta#delta-storage;3.1.0 from central in [default]
+[2026-05-16T04:18:12.930+0000] {spark_submit.py:536} INFO - org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-05-16T04:18:12.931+0000] {spark_submit.py:536} INFO - org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+[2026-05-16T04:18:12.933+0000] {spark_submit.py:536} INFO - org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+[2026-05-16T04:18:12.934+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-16T04:18:12.935+0000] {spark_submit.py:536} INFO - |                  |            modules            ||   artifacts   |
+[2026-05-16T04:18:12.936+0000] {spark_submit.py:536} INFO - |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-05-16T04:18:12.937+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-16T04:18:12.938+0000] {spark_submit.py:536} INFO - |      default     |   6   |   0   |   0   |   0   ||   6   |   0   |
+[2026-05-16T04:18:12.939+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-16T04:18:12.940+0000] {spark_submit.py:536} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-07bb966f-5f75-4604-ad20-f113a0eb6dc1
+[2026-05-16T04:18:12.941+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-16T04:18:12.948+0000] {spark_submit.py:536} INFO - 4 artifacts copied, 2 already retrieved (6667kB/23ms)
+[2026-05-16T04:18:13.194+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-16T04:18:14.777+0000] {spark_submit.py:536} INFO - 26-05-16 04-18-14 - __main__ - INFO - Starting bronze ingestion (MERGE/DEDUP MODE)...
+[2026-05-16T04:18:14.921+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:14 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-16T04:18:14.922+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:14 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-16T04:18:14.924+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:14 INFO SparkContext: Java version 17.0.19
+[2026-05-16T04:18:14.953+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:14 INFO ResourceUtils: ==============================================================
+[2026-05-16T04:18:14.957+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:14 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-16T04:18:14.960+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:14 INFO ResourceUtils: ==============================================================
+[2026-05-16T04:18:14.965+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:14 INFO SparkContext: Submitted application: SaleAnalytic-Pipeline
+[2026-05-16T04:18:15.009+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-16T04:18:15.020+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-16T04:18:15.022+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-16T04:18:15.119+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-16T04:18:15.125+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-16T04:18:15.127+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SecurityManager: Changing view acls groups to:
+[2026-05-16T04:18:15.129+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-16T04:18:15.139+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-16T04:18:15.456+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO Utils: Successfully started service 'sparkDriver' on port 37105.
+[2026-05-16T04:18:15.496+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-16T04:18:15.570+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-16T04:18:15.587+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-16T04:18:15.588+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-16T04:18:15.593+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-16T04:18:15.621+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-10eb4a24-f91e-4a76-b489-768a35be2248
+[2026-05-16T04:18:15.639+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-16T04:18:15.657+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-16T04:18:15.823+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-16T04:18:15.909+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-16T04:18:15.956+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://47e8403c9c56:37105/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.957+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://47e8403c9c56:37105/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.959+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar at spark://47e8403c9c56:37105/jars/io.delta_delta-spark_2.12-3.1.0.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.960+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://47e8403c9c56:37105/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.961+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar at spark://47e8403c9c56:37105/jars/io.delta_delta-storage-3.1.0.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.962+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://47e8403c9c56:37105/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.964+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://47e8403c9c56:37105/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.967+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO Utils: Copying /home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-c4ed7201-ae44-49a9-ae7b-81d9f9222284/userFiles-c54afa69-1511-443c-be4e-86ce8fc1376a/org.apache.hadoop_hadoop-aws-3.3.4.jar
+[2026-05-16T04:18:15.980+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://47e8403c9c56:37105/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1778905094910
+[2026-05-16T04:18:15.982+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:15 INFO Utils: Copying /home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-c4ed7201-ae44-49a9-ae7b-81d9f9222284/userFiles-c54afa69-1511-443c-be4e-86ce8fc1376a/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+[2026-05-16T04:18:16.276+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar at spark://47e8403c9c56:37105/files/io.delta_delta-spark_2.12-3.1.0.jar with timestamp 1778905094910
+[2026-05-16T04:18:16.277+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO Utils: Copying /home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar to /tmp/spark-c4ed7201-ae44-49a9-ae7b-81d9f9222284/userFiles-c54afa69-1511-443c-be4e-86ce8fc1376a/io.delta_delta-spark_2.12-3.1.0.jar
+[2026-05-16T04:18:16.286+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://47e8403c9c56:37105/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1778905094910
+[2026-05-16T04:18:16.287+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO Utils: Copying /home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-c4ed7201-ae44-49a9-ae7b-81d9f9222284/userFiles-c54afa69-1511-443c-be4e-86ce8fc1376a/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+[2026-05-16T04:18:16.291+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar at spark://47e8403c9c56:37105/files/io.delta_delta-storage-3.1.0.jar with timestamp 1778905094910
+[2026-05-16T04:18:16.292+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO Utils: Copying /home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar to /tmp/spark-c4ed7201-ae44-49a9-ae7b-81d9f9222284/userFiles-c54afa69-1511-443c-be4e-86ce8fc1376a/io.delta_delta-storage-3.1.0.jar
+[2026-05-16T04:18:16.296+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://47e8403c9c56:37105/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1778905094910
+[2026-05-16T04:18:16.298+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO Utils: Copying /home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-c4ed7201-ae44-49a9-ae7b-81d9f9222284/userFiles-c54afa69-1511-443c-be4e-86ce8fc1376a/org.antlr_antlr4-runtime-4.9.3.jar
+[2026-05-16T04:18:16.483+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+[2026-05-16T04:18:16.546+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.5:7077 after 28 ms (0 ms spent in bootstraps)
+[2026-05-16T04:18:16.740+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20260516041816-0000
+[2026-05-16T04:18:16.753+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36641.
+[2026-05-16T04:18:16.757+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO NettyBlockTransferService: Server created on 47e8403c9c56:36641
+[2026-05-16T04:18:16.758+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-16T04:18:16.765+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 47e8403c9c56, 36641, None)
+[2026-05-16T04:18:16.770+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO BlockManagerMasterEndpoint: Registering block manager 47e8403c9c56:36641 with 434.4 MiB RAM, BlockManagerId(driver, 47e8403c9c56, 36641, None)
+[2026-05-16T04:18:16.772+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 47e8403c9c56, 36641, None)
+[2026-05-16T04:18:16.774+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 47e8403c9c56, 36641, None)
+[2026-05-16T04:18:16.793+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20260516041816-0000/0 on worker-20260516041245-172.18.0.2-36701 (172.18.0.2:36701) with 8 core(s)
+[2026-05-16T04:18:16.795+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:16 INFO StandaloneSchedulerBackend: Granted executor ID app-20260516041816-0000/0 on hostPort 172.18.0.2:36701 with 8 core(s), 1024.0 MiB RAM
+[2026-05-16T04:18:17.007+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:17 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20260516041816-0000/0 is now RUNNING
+[2026-05-16T04:18:17.035+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:17 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[2026-05-16T04:18:17.455+0000] {spark_submit.py:536} INFO - 26-05-16 04-18-17 - commons.utils - INFO - Spark session created: SaleAnalytic-Pipeline
+[2026-05-16T04:18:17.457+0000] {spark_submit.py:536} INFO - 26-05-16 04-18-17 - __main__ - INFO - Reading from: /opt/airflow/data/raw/retail_sales_raw.csv
+[2026-05-16T04:18:19.920+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:19 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-05-16T04:18:28.635+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:28 WARN TaskSetManager: Lost task 0.0 in stage 0.0 (TID 0) (172.18.0.2 executor 0): org.apache.spark.SparkFileNotFoundException: File file:/opt/airflow/data/raw/retail_sales_raw.csv does not exist
+[2026-05-16T04:18:28.637+0000] {spark_submit.py:536} INFO - It is possible the underlying files have been updated. You can explicitly invalidate the cache in Spark by running 'REFRESH TABLE tableName' command in SQL or by recreating the Dataset/DataFrame involved.
+[2026-05-16T04:18:28.640+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.errors.QueryExecutionErrors$.readCurrentFileNotFoundError(QueryExecutionErrors.scala:780)
+[2026-05-16T04:18:28.641+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.org$apache$spark$sql$execution$datasources$FileScanRDD$$anon$$readCurrentFile(FileScanRDD.scala:220)
+[2026-05-16T04:18:28.643+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:279)
+[2026-05-16T04:18:28.644+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:129)
+[2026-05-16T04:18:28.645+0000] {spark_submit.py:536} INFO - at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+[2026-05-16T04:18:28.647+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.sort_addToSorter_0$(Unknown Source)
+[2026-05-16T04:18:28.648+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+[2026-05-16T04:18:28.650+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+[2026-05-16T04:18:28.652+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+[2026-05-16T04:18:28.653+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1(SortAggregateExec.scala:62)
+[2026-05-16T04:18:28.655+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1$adapted(SortAggregateExec.scala:59)
+[2026-05-16T04:18:28.658+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2(RDD.scala:877)
+[2026-05-16T04:18:28.659+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2$adapted(RDD.scala:877)
+[2026-05-16T04:18:28.660+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:28.662+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:28.663+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:28.664+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:28.665+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:28.666+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:28.667+0000] {spark_submit.py:536} INFO - at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+[2026-05-16T04:18:28.669+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+[2026-05-16T04:18:28.670+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+[2026-05-16T04:18:28.671+0000] {spark_submit.py:536} INFO - at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+[2026-05-16T04:18:28.672+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-05-16T04:18:28.674+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-05-16T04:18:28.675+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-05-16T04:18:28.676+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-05-16T04:18:28.677+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-05-16T04:18:28.678+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-05-16T04:18:28.680+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-05-16T04:18:28.681+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-05-16T04:18:28.683+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Unknown Source)
+[2026-05-16T04:18:28.684+0000] {spark_submit.py:536} INFO - 
+[2026-05-16T04:18:28.823+0000] {spark_submit.py:536} INFO - 26/05/16 04:18:28 ERROR TaskSetManager: Task 0 in stage 0.0 failed 4 times; aborting job
+[2026-05-16T04:18:28.890+0000] {spark_submit.py:536} INFO - 26-05-16 04-18-28 - __main__ - ERROR - Error during bronze ingestion: An error occurred while calling o69.javaToPython.
+[2026-05-16T04:18:28.892+0000] {spark_submit.py:536} INFO - : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 3) (172.18.0.2 executor 0): org.apache.spark.SparkFileNotFoundException: File file:/opt/airflow/data/raw/retail_sales_raw.csv does not exist
+[2026-05-16T04:18:28.893+0000] {spark_submit.py:536} INFO - It is possible the underlying files have been updated. You can explicitly invalidate the cache in Spark by running 'REFRESH TABLE tableName' command in SQL or by recreating the Dataset/DataFrame involved.
+[2026-05-16T04:18:28.894+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.errors.QueryExecutionErrors$.readCurrentFileNotFoundError(QueryExecutionErrors.scala:780)
+[2026-05-16T04:18:28.895+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.org$apache$spark$sql$execution$datasources$FileScanRDD$$anon$$readCurrentFile(FileScanRDD.scala:220)
+[2026-05-16T04:18:28.896+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:279)
+[2026-05-16T04:18:28.897+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:129)
+[2026-05-16T04:18:28.898+0000] {spark_submit.py:536} INFO - at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+[2026-05-16T04:18:28.899+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.sort_addToSorter_0$(Unknown Source)
+[2026-05-16T04:18:28.900+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+[2026-05-16T04:18:28.902+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+[2026-05-16T04:18:28.904+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+[2026-05-16T04:18:28.905+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1(SortAggregateExec.scala:62)
+[2026-05-16T04:18:28.906+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1$adapted(SortAggregateExec.scala:59)
+[2026-05-16T04:18:28.908+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2(RDD.scala:877)
+[2026-05-16T04:18:28.909+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2$adapted(RDD.scala:877)
+[2026-05-16T04:18:28.911+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:28.912+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:28.913+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:28.914+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:28.915+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:28.916+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:28.917+0000] {spark_submit.py:536} INFO - at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+[2026-05-16T04:18:28.918+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+[2026-05-16T04:18:28.919+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+[2026-05-16T04:18:28.920+0000] {spark_submit.py:536} INFO - at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+[2026-05-16T04:18:28.921+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-05-16T04:18:28.922+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-05-16T04:18:28.923+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-05-16T04:18:28.924+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-05-16T04:18:28.925+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-05-16T04:18:28.926+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-05-16T04:18:28.927+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-05-16T04:18:28.928+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-05-16T04:18:28.929+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Unknown Source)
+[2026-05-16T04:18:28.930+0000] {spark_submit.py:536} INFO - 
+[2026-05-16T04:18:28.931+0000] {spark_submit.py:536} INFO - Driver stacktrace:
+[2026-05-16T04:18:28.932+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2844)
+[2026-05-16T04:18:28.933+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2780)
+[2026-05-16T04:18:28.934+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2779)
+[2026-05-16T04:18:28.935+0000] {spark_submit.py:536} INFO - at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+[2026-05-16T04:18:28.935+0000] {spark_submit.py:536} INFO - at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+[2026-05-16T04:18:28.936+0000] {spark_submit.py:536} INFO - at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+[2026-05-16T04:18:28.937+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2779)
+[2026-05-16T04:18:28.938+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1242)
+[2026-05-16T04:18:28.940+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1242)
+[2026-05-16T04:18:28.941+0000] {spark_submit.py:536} INFO - at scala.Option.foreach(Option.scala:407)
+[2026-05-16T04:18:28.942+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1242)
+[2026-05-16T04:18:28.943+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3048)
+[2026-05-16T04:18:28.944+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2982)
+[2026-05-16T04:18:28.945+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2971)
+[2026-05-16T04:18:28.946+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+[2026-05-16T04:18:28.947+0000] {spark_submit.py:536} INFO - Caused by: org.apache.spark.SparkFileNotFoundException: File file:/opt/airflow/data/raw/retail_sales_raw.csv does not exist
+[2026-05-16T04:18:28.948+0000] {spark_submit.py:536} INFO - It is possible the underlying files have been updated. You can explicitly invalidate the cache in Spark by running 'REFRESH TABLE tableName' command in SQL or by recreating the Dataset/DataFrame involved.
+[2026-05-16T04:18:28.949+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.errors.QueryExecutionErrors$.readCurrentFileNotFoundError(QueryExecutionErrors.scala:780)
+[2026-05-16T04:18:28.950+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.org$apache$spark$sql$execution$datasources$FileScanRDD$$anon$$readCurrentFile(FileScanRDD.scala:220)
+[2026-05-16T04:18:28.951+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:279)
+[2026-05-16T04:18:28.953+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:129)
+[2026-05-16T04:18:28.954+0000] {spark_submit.py:536} INFO - at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+[2026-05-16T04:18:28.955+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.sort_addToSorter_0$(Unknown Source)
+[2026-05-16T04:18:28.956+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+[2026-05-16T04:18:28.957+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+[2026-05-16T04:18:28.958+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+[2026-05-16T04:18:28.960+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1(SortAggregateExec.scala:62)
+[2026-05-16T04:18:28.961+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1$adapted(SortAggregateExec.scala:59)
+[2026-05-16T04:18:28.962+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2(RDD.scala:877)
+[2026-05-16T04:18:28.964+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2$adapted(RDD.scala:877)
+[2026-05-16T04:18:28.965+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:28.966+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:28.967+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:28.968+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:28.969+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:28.970+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:28.972+0000] {spark_submit.py:536} INFO - at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+[2026-05-16T04:18:28.973+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+[2026-05-16T04:18:28.974+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+[2026-05-16T04:18:28.975+0000] {spark_submit.py:536} INFO - at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+[2026-05-16T04:18:28.976+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-05-16T04:18:28.977+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-05-16T04:18:28.978+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-05-16T04:18:28.978+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-05-16T04:18:28.979+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-05-16T04:18:28.980+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-05-16T04:18:28.980+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-05-16T04:18:28.981+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-05-16T04:18:28.982+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Unknown Source)
+[2026-05-16T04:18:28.983+0000] {spark_submit.py:536} INFO - 
+[2026-05-16T04:18:28.984+0000] {spark_submit.py:536} INFO - Traceback (most recent call last):
+[2026-05-16T04:18:28.985+0000] {spark_submit.py:536} INFO - File "/opt/airflow/jobs/bronze/job.py", line 94, in <module>
+[2026-05-16T04:18:28.986+0000] {spark_submit.py:536} INFO - run_bronze_ingestion()
+[2026-05-16T04:18:28.988+0000] {spark_submit.py:536} INFO - File "/opt/airflow/jobs/bronze/job.py", line 65, in run_bronze_ingestion
+[2026-05-16T04:18:28.989+0000] {spark_submit.py:536} INFO - if bronze_df.rdd.isEmpty():
+[2026-05-16T04:18:28.991+0000] {spark_submit.py:536} INFO - ^^^^^^^^^^^^^
+[2026-05-16T04:18:28.992+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 214, in rdd
+[2026-05-16T04:18:28.993+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+[2026-05-16T04:18:28.994+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+[2026-05-16T04:18:28.995+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+[2026-05-16T04:18:28.996+0000] {spark_submit.py:536} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling o69.javaToPython.
+[2026-05-16T04:18:28.998+0000] {spark_submit.py:536} INFO - : org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 3) (172.18.0.2 executor 0): org.apache.spark.SparkFileNotFoundException: File file:/opt/airflow/data/raw/retail_sales_raw.csv does not exist
+[2026-05-16T04:18:28.999+0000] {spark_submit.py:536} INFO - It is possible the underlying files have been updated. You can explicitly invalidate the cache in Spark by running 'REFRESH TABLE tableName' command in SQL or by recreating the Dataset/DataFrame involved.
+[2026-05-16T04:18:29.000+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.errors.QueryExecutionErrors$.readCurrentFileNotFoundError(QueryExecutionErrors.scala:780)
+[2026-05-16T04:18:29.002+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.org$apache$spark$sql$execution$datasources$FileScanRDD$$anon$$readCurrentFile(FileScanRDD.scala:220)
+[2026-05-16T04:18:29.003+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:279)
+[2026-05-16T04:18:29.007+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:129)
+[2026-05-16T04:18:29.008+0000] {spark_submit.py:536} INFO - at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+[2026-05-16T04:18:29.010+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.sort_addToSorter_0$(Unknown Source)
+[2026-05-16T04:18:29.011+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+[2026-05-16T04:18:29.012+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+[2026-05-16T04:18:29.022+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+[2026-05-16T04:18:29.024+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1(SortAggregateExec.scala:62)
+[2026-05-16T04:18:29.025+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1$adapted(SortAggregateExec.scala:59)
+[2026-05-16T04:18:29.027+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2(RDD.scala:877)
+[2026-05-16T04:18:29.028+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2$adapted(RDD.scala:877)
+[2026-05-16T04:18:29.029+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:29.031+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:29.032+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:29.033+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:29.034+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:29.036+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:29.037+0000] {spark_submit.py:536} INFO - at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+[2026-05-16T04:18:29.039+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+[2026-05-16T04:18:29.045+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+[2026-05-16T04:18:29.052+0000] {spark_submit.py:536} INFO - at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+[2026-05-16T04:18:29.053+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-05-16T04:18:29.054+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-05-16T04:18:29.056+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-05-16T04:18:29.057+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-05-16T04:18:29.058+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-05-16T04:18:29.059+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-05-16T04:18:29.060+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-05-16T04:18:29.061+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-05-16T04:18:29.062+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Unknown Source)
+[2026-05-16T04:18:29.063+0000] {spark_submit.py:536} INFO - 
+[2026-05-16T04:18:29.064+0000] {spark_submit.py:536} INFO - Driver stacktrace:
+[2026-05-16T04:18:29.065+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2844)
+[2026-05-16T04:18:29.066+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2780)
+[2026-05-16T04:18:29.067+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2779)
+[2026-05-16T04:18:29.068+0000] {spark_submit.py:536} INFO - at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+[2026-05-16T04:18:29.069+0000] {spark_submit.py:536} INFO - at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+[2026-05-16T04:18:29.074+0000] {spark_submit.py:536} INFO - at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+[2026-05-16T04:18:29.077+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2779)
+[2026-05-16T04:18:29.080+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1242)
+[2026-05-16T04:18:29.082+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1242)
+[2026-05-16T04:18:29.085+0000] {spark_submit.py:536} INFO - at scala.Option.foreach(Option.scala:407)
+[2026-05-16T04:18:29.086+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1242)
+[2026-05-16T04:18:29.088+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3048)
+[2026-05-16T04:18:29.089+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2982)
+[2026-05-16T04:18:29.096+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2971)
+[2026-05-16T04:18:29.108+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+[2026-05-16T04:18:29.111+0000] {spark_submit.py:536} INFO - Caused by: org.apache.spark.SparkFileNotFoundException: File file:/opt/airflow/data/raw/retail_sales_raw.csv does not exist
+[2026-05-16T04:18:29.112+0000] {spark_submit.py:536} INFO - It is possible the underlying files have been updated. You can explicitly invalidate the cache in Spark by running 'REFRESH TABLE tableName' command in SQL or by recreating the Dataset/DataFrame involved.
+[2026-05-16T04:18:29.116+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.errors.QueryExecutionErrors$.readCurrentFileNotFoundError(QueryExecutionErrors.scala:780)
+[2026-05-16T04:18:29.117+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.org$apache$spark$sql$execution$datasources$FileScanRDD$$anon$$readCurrentFile(FileScanRDD.scala:220)
+[2026-05-16T04:18:29.119+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:279)
+[2026-05-16T04:18:29.120+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:129)
+[2026-05-16T04:18:29.122+0000] {spark_submit.py:536} INFO - at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+[2026-05-16T04:18:29.123+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.sort_addToSorter_0$(Unknown Source)
+[2026-05-16T04:18:29.125+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
+[2026-05-16T04:18:29.126+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+[2026-05-16T04:18:29.127+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+[2026-05-16T04:18:29.129+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1(SortAggregateExec.scala:62)
+[2026-05-16T04:18:29.130+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.aggregate.SortAggregateExec.$anonfun$doExecute$1$adapted(SortAggregateExec.scala:59)
+[2026-05-16T04:18:29.131+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2(RDD.scala:877)
+[2026-05-16T04:18:29.133+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsWithIndexInternal$2$adapted(RDD.scala:877)
+[2026-05-16T04:18:29.134+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:29.135+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:29.136+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:29.138+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+[2026-05-16T04:18:29.139+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+[2026-05-16T04:18:29.140+0000] {spark_submit.py:536} INFO - at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+[2026-05-16T04:18:29.142+0000] {spark_submit.py:536} INFO - at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+[2026-05-16T04:18:29.144+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+[2026-05-16T04:18:29.145+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+[2026-05-16T04:18:29.147+0000] {spark_submit.py:536} INFO - at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+[2026-05-16T04:18:29.149+0000] {spark_submit.py:536} INFO - at org.apache.spark.scheduler.Task.run(Task.scala:141)
+[2026-05-16T04:18:29.151+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+[2026-05-16T04:18:29.152+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+[2026-05-16T04:18:29.154+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+[2026-05-16T04:18:29.155+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+[2026-05-16T04:18:29.157+0000] {spark_submit.py:536} INFO - at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+[2026-05-16T04:18:29.159+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+[2026-05-16T04:18:29.161+0000] {spark_submit.py:536} INFO - at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+[2026-05-16T04:18:29.162+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Unknown Source)
+[2026-05-16T04:18:29.163+0000] {spark_submit.py:536} INFO - 
+[2026-05-16T04:18:29.186+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-16T04:18:29.193+0000] {taskinstance.py:1225} INFO - Marking task as FAILED. dag_id=retail_sales_pipeline, task_id=bronze_ingestion, run_id=scheduled__2026-05-16T04:10:00+00:00, execution_date=20260516T041000, start_date=20260516T041810, end_date=20260516T041829
+[2026-05-16T04:18:29.216+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-16T04:18:29.218+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 40 for task bronze_ingestion (Cannot execute: spark-submit --master spark-master:7077 --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.; 198)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-16T04:18:29.243+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-05-16T04:18:29.266+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-16T04:18:29.278+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

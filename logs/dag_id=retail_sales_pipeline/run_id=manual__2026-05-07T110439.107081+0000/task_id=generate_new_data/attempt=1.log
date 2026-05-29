@@ -1,0 +1,17 @@
+[2026-05-07T11:04:39.660+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T11:04:39.677+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.generate_new_data manual__2026-05-07T11:04:39.107081+00:00 [queued]>
+[2026-05-07T11:04:39.684+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.generate_new_data manual__2026-05-07T11:04:39.107081+00:00 [queued]>
+[2026-05-07T11:04:39.685+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-07T11:04:39.699+0000] {taskinstance.py:2889} INFO - Executing <Task(PythonOperator): generate_new_data> on 2026-05-07 11:04:39.107081+00:00
+[2026-05-07T11:04:39.704+0000] {standard_task_runner.py:72} INFO - Started process 11149 to run task
+[2026-05-07T11:04:39.708+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'generate_new_data', 'manual__2026-05-07T11:04:39.107081+00:00', '--job-id', '58', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpq1591s0p']
+[2026-05-07T11:04:39.709+0000] {standard_task_runner.py:105} INFO - Job 58: Subtask generate_new_data
+[2026-05-07T11:04:39.758+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.generate_new_data manual__2026-05-07T11:04:39.107081+00:00 [running]> on host 9c86a86036b4
+[2026-05-07T11:04:39.835+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='generate_new_data' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T11:04:39.107081+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-07T11:04:39.107081+00:00'
+[2026-05-07T11:04:39.837+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-07T11:04:40.007+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-05-07T11:04:40.018+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-07T11:04:40.019+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=retail_sales_pipeline, task_id=generate_new_data, run_id=manual__2026-05-07T11:04:39.107081+00:00, execution_date=20260507T110439, start_date=20260507T110439, end_date=20260507T110440
+[2026-05-07T11:04:40.043+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T11:04:40.064+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T11:04:40.068+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

@@ -1,0 +1,73 @@
+[2026-05-07T10:55:34.972+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T10:55:34.989+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-07T10:50:00+00:00 [queued]>
+[2026-05-07T10:55:34.998+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-07T10:50:00+00:00 [queued]>
+[2026-05-07T10:55:34.999+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-07T10:55:35.014+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): gold_aggregation> on 2026-05-07 10:50:00+00:00
+[2026-05-07T10:55:35.020+0000] {standard_task_runner.py:72} INFO - Started process 10078 to run task
+[2026-05-07T10:55:35.023+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'gold_aggregation', 'scheduled__2026-05-07T10:50:00+00:00', '--job-id', '51', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmppvcltinp']
+[2026-05-07T10:55:35.025+0000] {standard_task_runner.py:105} INFO - Job 51: Subtask gold_aggregation
+[2026-05-07T10:55:35.075+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-07T10:50:00+00:00 [running]> on host 9c86a86036b4
+[2026-05-07T10:55:35.160+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='gold_aggregation' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T10:50:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T10:50:00+00:00'
+[2026-05-07T10:55:35.162+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-07T10:55:35.176+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-07T10:55:35.179+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/gold/job.py
+[2026-05-07T10:55:35.191+0000] {spark_submit.py:536} INFO - /opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+[2026-05-07T10:55:40.205+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-40 - __main__ - INFO - Starting gold layer analytics (MERGE/UPSERT MODE)...
+[2026-05-07T10:55:40.306+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-07T10:55:40.309+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T10:55:40.311+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SparkContext: Java version 17.0.19
+[2026-05-07T10:55:40.428+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-07T10:55:40.527+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO ResourceUtils: ==============================================================
+[2026-05-07T10:55:40.529+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-07T10:55:40.531+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO ResourceUtils: ==============================================================
+[2026-05-07T10:55:40.532+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SparkContext: Submitted application: GoldAnalytics
+[2026-05-07T10:55:40.556+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-07T10:55:40.567+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-07T10:55:40.569+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-07T10:55:40.641+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-07T10:55:40.643+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-07T10:55:40.645+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SecurityManager: Changing view acls groups to:
+[2026-05-07T10:55:40.647+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-07T10:55:40.649+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:40 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-07T10:55:41.001+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Utils: Successfully started service 'sparkDriver' on port 43757.
+[2026-05-07T10:55:41.035+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-07T10:55:41.107+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-07T10:55:41.134+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-07T10:55:41.135+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-07T10:55:41.142+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-07T10:55:41.166+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ebdcf4a9-6771-4d3e-9f23-7535bee1bc8c
+[2026-05-07T10:55:41.183+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-07T10:55:41.210+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-07T10:55:41.365+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-07T10:55:41.473+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-07T10:55:41.653+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Executor: Starting executor ID driver on host 9c86a86036b4
+[2026-05-07T10:55:41.658+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Executor: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T10:55:41.660+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Executor: Java version 17.0.19
+[2026-05-07T10:55:41.674+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-07T10:55:41.678+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4c24138f for default.
+[2026-05-07T10:55:41.723+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43063.
+[2026-05-07T10:55:41.725+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO NettyBlockTransferService: Server created on 9c86a86036b4:43063
+[2026-05-07T10:55:41.728+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-07T10:55:41.737+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 9c86a86036b4, 43063, None)
+[2026-05-07T10:55:41.745+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO BlockManagerMasterEndpoint: Registering block manager 9c86a86036b4:43063 with 434.4 MiB RAM, BlockManagerId(driver, 9c86a86036b4, 43063, None)
+[2026-05-07T10:55:41.749+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 9c86a86036b4, 43063, None)
+[2026-05-07T10:55:41.752+0000] {spark_submit.py:536} INFO - 26/05/07 10:55:41 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 9c86a86036b4, 43063, None)
+[2026-05-07T10:55:42.579+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-42 - commons.utils - INFO - Spark session created: GoldAnalytics
+[2026-05-07T10:55:42.581+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-42 - __main__ - INFO - Reading from: /opt/airflow/data/silver/retail_sales.parquet
+[2026-05-07T10:55:48.821+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-48 - commons.utils - INFO - Silver data stats - Rows: 726, Columns: 17
+[2026-05-07T10:55:48.827+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-48 - __main__ - INFO - Calculating metrics...
+[2026-05-07T10:55:49.021+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-49 - __main__ - INFO - Aggregating daily metrics...
+[2026-05-07T10:55:49.165+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-49 - __main__ - INFO - Aggregating category metrics...
+[2026-05-07T10:55:49.246+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-49 - __main__ - INFO - Aggregating city metrics...
+[2026-05-07T10:55:49.323+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-49 - __main__ - INFO - Writing daily metrics to: /opt/airflow/data/gold/daily_sale_metrics.parquet
+[2026-05-07T10:55:52.409+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-52 - __main__ - INFO - Writing category metrics to: /opt/airflow/data/gold/product_category_performances.parquet
+[2026-05-07T10:55:54.110+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-54 - __main__ - INFO - Writing city metrics to: /opt/airflow/data/gold/city_level_metrics.parquet
+[2026-05-07T10:55:56.375+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-56 - commons.utils - INFO - Daily metrics stats - Rows: 63, Columns: 5
+[2026-05-07T10:55:56.573+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-56 - commons.utils - INFO - Category metrics stats - Rows: 5, Columns: 5
+[2026-05-07T10:55:56.756+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-56 - commons.utils - INFO - City metrics stats - Rows: 10, Columns: 5
+[2026-05-07T10:55:56.761+0000] {spark_submit.py:536} INFO - 26-05-07 10-55-56 - __main__ - INFO - Gold layer analytics completed successfully
+[2026-05-07T10:55:57.084+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-07T10:55:57.086+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=retail_sales_pipeline, task_id=gold_aggregation, run_id=scheduled__2026-05-07T10:50:00+00:00, execution_date=20260507T105000, start_date=20260507T105534, end_date=20260507T105557
+[2026-05-07T10:55:57.118+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T10:55:57.144+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T10:55:57.151+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

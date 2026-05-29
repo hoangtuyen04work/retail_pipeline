@@ -1,0 +1,105 @@
+[2026-05-10T03:41:55.727+0000] {processor.py:186} INFO - Started process (PID=33) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:41:55.730+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:41:55.736+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:41:55.736+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:41:55.777+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:41:55.832+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:41:55.832+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:41:55.881+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:41:55.881+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:35:00+00:00, run_after=2026-05-10 03:40:00+00:00
+[2026-05-10T03:41:55.923+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.210 seconds
+[2026-05-10T03:42:26.137+0000] {processor.py:186} INFO - Started process (PID=42) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:42:26.139+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:42:26.145+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:42:26.144+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:42:26.203+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:42:26.287+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:42:26.286+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:42:26.378+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:42:26.378+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:40:00+00:00, run_after=2026-05-10 03:45:00+00:00
+[2026-05-10T03:42:26.449+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.328 seconds
+[2026-05-10T03:42:56.937+0000] {processor.py:186} INFO - Started process (PID=43) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:42:56.939+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:42:56.946+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:42:56.945+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:42:57.024+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:42:57.125+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:42:57.124+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:42:57.208+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:42:57.208+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:40:00+00:00, run_after=2026-05-10 03:45:00+00:00
+[2026-05-10T03:42:57.301+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.388 seconds
+[2026-05-10T03:43:28.072+0000] {processor.py:186} INFO - Started process (PID=44) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:43:28.078+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:43:28.085+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:43:28.083+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:43:28.174+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:43:28.254+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:43:28.254+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:43:28.366+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:43:28.365+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:40:00+00:00, run_after=2026-05-10 03:45:00+00:00
+[2026-05-10T03:43:28.473+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.420 seconds
+[2026-05-10T03:43:58.931+0000] {processor.py:186} INFO - Started process (PID=45) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:43:58.935+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:43:58.941+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:43:58.941+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:43:59.042+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:43:59.183+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:43:59.183+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:43:59.328+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:43:59.318+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:40:00+00:00, run_after=2026-05-10 03:45:00+00:00
+[2026-05-10T03:43:59.445+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.541 seconds
+[2026-05-10T03:44:29.860+0000] {processor.py:186} INFO - Started process (PID=46) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:44:29.865+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:44:29.877+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:44:29.876+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:44:29.932+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:44:30.016+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:44:30.015+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:44:30.120+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:44:30.111+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:40:00+00:00, run_after=2026-05-10 03:45:00+00:00
+[2026-05-10T03:44:30.177+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.371 seconds
+[2026-05-10T03:45:01.252+0000] {processor.py:186} INFO - Started process (PID=47) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:45:01.270+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:45:01.295+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:45:01.295+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:45:01.667+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:45:01.777+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:45:01.776+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:45:01.857+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:45:01.857+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:45:01.921+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.692 seconds
+[2026-05-10T03:45:32.554+0000] {processor.py:186} INFO - Started process (PID=48) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:45:32.558+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:45:32.567+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:45:32.564+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:45:32.662+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:45:32.743+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:45:32.742+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:45:32.810+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:45:32.809+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:45:32.936+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.398 seconds
+[2026-05-10T03:46:03.169+0000] {processor.py:186} INFO - Started process (PID=49) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:46:03.172+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:46:03.182+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:46:03.181+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:46:03.272+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:46:03.402+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:46:03.401+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:46:03.478+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:46:03.478+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:46:03.523+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.378 seconds
+[2026-05-10T03:46:34.753+0000] {processor.py:186} INFO - Started process (PID=50) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:46:34.760+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:46:34.774+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:46:34.773+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:46:34.935+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:46:35.137+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:46:35.136+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:46:35.332+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:46:35.331+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:46:35.464+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.760 seconds
+[2026-05-10T03:47:06.632+0000] {processor.py:186} INFO - Started process (PID=51) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:47:06.641+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:47:06.647+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:47:06.646+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:47:06.763+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:47:06.859+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:47:06.858+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:47:06.926+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:47:06.925+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:47:06.996+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.384 seconds
+[2026-05-10T03:47:37.670+0000] {processor.py:186} INFO - Started process (PID=52) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:47:37.672+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:47:37.686+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:47:37.685+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:47:37.771+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:47:37.931+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:47:37.931+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:47:38.082+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:47:38.081+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:47:38.205+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.554 seconds
+[2026-05-10T03:48:08.486+0000] {processor.py:186} INFO - Started process (PID=53) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:48:08.488+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:48:08.492+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:48:08.492+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:48:08.544+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:48:08.622+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:48:08.622+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:48:08.674+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:48:08.674+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:48:08.732+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.267 seconds
+[2026-05-10T03:48:38.825+0000] {processor.py:186} INFO - Started process (PID=54) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:48:38.827+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:48:38.829+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:48:38.829+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:48:38.850+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:48:38.882+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:48:38.882+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:48:38.907+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:48:38.907+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:48:38.933+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.114 seconds
+[2026-05-10T03:49:09.025+0000] {processor.py:186} INFO - Started process (PID=55) to work on /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:49:09.026+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retail_pipeline_dag.py for tasks to queue
+[2026-05-10T03:49:09.028+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:49:09.028+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:49:09.044+0000] {processor.py:925} INFO - DAG(s) 'retail_sales_pipeline' retrieved from /opt/airflow/dags/retail_pipeline_dag.py
+[2026-05-10T03:49:09.069+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:49:09.069+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-05-10T03:49:09.089+0000] {logging_mixin.py:190} INFO - [2026-05-10T03:49:09.088+0000] {dag.py:4180} INFO - Setting next_dagrun for retail_sales_pipeline to 2026-05-10 03:45:00+00:00, run_after=2026-05-10 03:50:00+00:00
+[2026-05-10T03:49:09.115+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retail_pipeline_dag.py took 0.096 seconds

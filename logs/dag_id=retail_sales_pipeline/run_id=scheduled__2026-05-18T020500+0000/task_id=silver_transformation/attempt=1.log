@@ -1,0 +1,111 @@
+[2026-05-18T02:14:52.159+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-18T02:14:52.185+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.silver_transformation scheduled__2026-05-18T02:05:00+00:00 [queued]>
+[2026-05-18T02:14:52.196+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.silver_transformation scheduled__2026-05-18T02:05:00+00:00 [queued]>
+[2026-05-18T02:14:52.198+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-18T02:14:52.220+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): silver_transformation> on 2026-05-18 02:05:00+00:00
+[2026-05-18T02:14:52.226+0000] {standard_task_runner.py:72} INFO - Started process 7212 to run task
+[2026-05-18T02:14:52.230+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'silver_transformation', 'scheduled__2026-05-18T02:05:00+00:00', '--job-id', '81', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpd6mz0_h7']
+[2026-05-18T02:14:52.232+0000] {standard_task_runner.py:105} INFO - Job 81: Subtask silver_transformation
+[2026-05-18T02:14:52.290+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.silver_transformation scheduled__2026-05-18T02:05:00+00:00 [running]> on host 6bef09de22ed
+[2026-05-18T02:14:52.382+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='silver_transformation' AIRFLOW_CTX_EXECUTION_DATE='2026-05-18T02:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-18T02:05:00+00:00'
+[2026-05-18T02:14:52.384+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-18T02:14:52.401+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-18T02:14:52.403+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --jars /opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --packages io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/silver/job.py
+[2026-05-18T02:14:54.367+0000] {spark_submit.py:536} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-05-18T02:14:54.446+0000] {spark_submit.py:536} INFO - Ivy Default Cache set to: /home/airflow/.ivy2/cache
+[2026-05-18T02:14:54.447+0000] {spark_submit.py:536} INFO - The jars for the packages stored in: /home/airflow/.ivy2/jars
+[2026-05-18T02:14:54.452+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-05-18T02:14:54.454+0000] {spark_submit.py:536} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-e19586fc-2617-421f-8df9-b6ea0ef1adbb;1.0
+[2026-05-18T02:14:54.455+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-18T02:14:54.569+0000] {spark_submit.py:536} INFO - found io.delta#delta-spark_2.12;3.1.0 in spark-list
+[2026-05-18T02:14:54.597+0000] {spark_submit.py:536} INFO - found io.delta#delta-storage;3.1.0 in central
+[2026-05-18T02:14:54.621+0000] {spark_submit.py:536} INFO - found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-05-18T02:14:54.645+0000] {spark_submit.py:536} INFO - :: resolution report :: resolve 183ms :: artifacts dl 9ms
+[2026-05-18T02:14:54.647+0000] {spark_submit.py:536} INFO - :: modules in use:
+[2026-05-18T02:14:54.648+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12;3.1.0 from spark-list in [default]
+[2026-05-18T02:14:54.650+0000] {spark_submit.py:536} INFO - io.delta#delta-storage;3.1.0 from central in [default]
+[2026-05-18T02:14:54.651+0000] {spark_submit.py:536} INFO - org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-05-18T02:14:54.653+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-18T02:14:54.654+0000] {spark_submit.py:536} INFO - |                  |            modules            ||   artifacts   |
+[2026-05-18T02:14:54.656+0000] {spark_submit.py:536} INFO - |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-05-18T02:14:54.657+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-18T02:14:54.659+0000] {spark_submit.py:536} INFO - |      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+[2026-05-18T02:14:54.660+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-18T02:14:54.662+0000] {spark_submit.py:536} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-e19586fc-2617-421f-8df9-b6ea0ef1adbb
+[2026-05-18T02:14:54.664+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-18T02:14:54.666+0000] {spark_submit.py:536} INFO - 0 artifacts copied, 3 already retrieved (0kB/8ms)
+[2026-05-18T02:14:54.968+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:54 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-18T02:14:56.686+0000] {spark_submit.py:536} INFO - 26-05-18 02-14-56 - __main__ - INFO - Starting silver transformation (MERGE/DEDUP MODE)...
+[2026-05-18T02:14:56.831+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-18T02:14:56.846+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-18T02:14:56.853+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO SparkContext: Java version 17.0.19
+[2026-05-18T02:14:56.904+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO ResourceUtils: ==============================================================
+[2026-05-18T02:14:56.929+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-18T02:14:56.945+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO ResourceUtils: ==============================================================
+[2026-05-18T02:14:56.986+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO SparkContext: Submitted application: SilverTransformation
+[2026-05-18T02:14:56.994+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:56 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-18T02:14:57.024+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-18T02:14:57.030+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-18T02:14:57.143+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-18T02:14:57.146+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-18T02:14:57.147+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SecurityManager: Changing view acls groups to:
+[2026-05-18T02:14:57.159+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-18T02:14:57.161+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-18T02:14:57.633+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO Utils: Successfully started service 'sparkDriver' on port 45255.
+[2026-05-18T02:14:57.678+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-18T02:14:57.760+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-18T02:14:57.788+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-18T02:14:57.795+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-18T02:14:57.797+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-18T02:14:57.848+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-53c11a4d-61ea-430b-9749-4a00c283b896
+[2026-05-18T02:14:57.882+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-18T02:14:57.912+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:57 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-18T02:14:58.172+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-18T02:14:58.309+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+[2026-05-18T02:14:58.317+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 WARN Utils: Service 'SparkUI' could not bind on port 4041. Attempting port 4042.
+[2026-05-18T02:14:58.323+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO Utils: Successfully started service 'SparkUI' on port 4042.
+[2026-05-18T02:14:58.386+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added JAR file:///opt/spark/jars/hadoop-aws-3.3.4.jar at spark://6bef09de22ed:45255/jars/hadoop-aws-3.3.4.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.390+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added JAR file:///opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar at spark://6bef09de22ed:45255/jars/aws-java-sdk-bundle-1.12.262.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.391+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar at spark://6bef09de22ed:45255/jars/io.delta_delta-spark_2.12-3.1.0.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.392+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar at spark://6bef09de22ed:45255/jars/io.delta_delta-storage-3.1.0.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.393+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://6bef09de22ed:45255/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.398+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar at spark://6bef09de22ed:45255/files/io.delta_delta-spark_2.12-3.1.0.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.400+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO Utils: Copying /home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar to /tmp/spark-dfc039ed-7bb3-40d3-a542-aaf2c5d45310/userFiles-c155b19d-d60b-48da-84ee-3ec85180b82c/io.delta_delta-spark_2.12-3.1.0.jar
+[2026-05-18T02:14:58.454+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar at spark://6bef09de22ed:45255/files/io.delta_delta-storage-3.1.0.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.455+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO Utils: Copying /home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar to /tmp/spark-dfc039ed-7bb3-40d3-a542-aaf2c5d45310/userFiles-c155b19d-d60b-48da-84ee-3ec85180b82c/io.delta_delta-storage-3.1.0.jar
+[2026-05-18T02:14:58.461+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://6bef09de22ed:45255/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1779070496817
+[2026-05-18T02:14:58.462+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO Utils: Copying /home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-dfc039ed-7bb3-40d3-a542-aaf2c5d45310/userFiles-c155b19d-d60b-48da-84ee-3ec85180b82c/org.antlr_antlr4-runtime-4.9.3.jar
+[2026-05-18T02:14:58.633+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+[2026-05-18T02:14:58.707+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.9:7077 after 51 ms (0 ms spent in bootstraps)
+[2026-05-18T02:14:58.825+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20260518021458-0022
+[2026-05-18T02:14:58.833+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38929.
+[2026-05-18T02:14:58.834+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO NettyBlockTransferService: Server created on 6bef09de22ed:38929
+[2026-05-18T02:14:58.836+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-18T02:14:58.850+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 6bef09de22ed, 38929, None)
+[2026-05-18T02:14:58.855+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO BlockManagerMasterEndpoint: Registering block manager 6bef09de22ed:38929 with 434.4 MiB RAM, BlockManagerId(driver, 6bef09de22ed, 38929, None)
+[2026-05-18T02:14:58.859+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 6bef09de22ed, 38929, None)
+[2026-05-18T02:14:58.861+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:58 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 6bef09de22ed, 38929, None)
+[2026-05-18T02:14:59.138+0000] {spark_submit.py:536} INFO - 26/05/18 02:14:59 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[2026-05-18T02:14:59.495+0000] {spark_submit.py:536} INFO - 26-05-18 02-14-59 - commons.utils - INFO - Spark session created: SilverTransformation
+[2026-05-18T02:14:59.496+0000] {spark_submit.py:536} INFO - 26-05-18 02-14-59 - __main__ - INFO - Reading from: s3a://warehouse/bronze
+[2026-05-18T02:15:01.258+0000] {spark_submit.py:536} INFO - 26/05/18 02:15:01 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-05-18T02:15:24.783+0000] {spark_submit.py:536} INFO - 26/05/18 02:15:24 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:15:39.790+0000] {spark_submit.py:536} INFO - 26/05/18 02:15:39 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:15:54.783+0000] {spark_submit.py:536} INFO - 26/05/18 02:15:54 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:16:09.783+0000] {spark_submit.py:536} INFO - 26/05/18 02:16:09 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:16:24.783+0000] {spark_submit.py:536} INFO - 26/05/18 02:16:24 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:16:39.782+0000] {spark_submit.py:536} INFO - 26/05/18 02:16:39 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:16:54.783+0000] {spark_submit.py:536} INFO - 26/05/18 02:16:54 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:17:09.783+0000] {spark_submit.py:536} INFO - 26/05/18 02:17:09 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-18T02:17:26.352+0000] {spark_submit.py:536} INFO - 26/05/18 02:17:26 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-05-18T02:17:40.149+0000] {spark_submit.py:536} INFO - 26-05-18 02-17-40 - commons.utils - INFO - Bronze data stats - Rows: 2, Columns: 17
+[2026-05-18T02:17:40.152+0000] {spark_submit.py:536} INFO - 26-05-18 02-17-40 - __main__ - INFO - Applying data quality rules...
+[2026-05-18T02:17:41.698+0000] {spark_submit.py:536} INFO - 26-05-18 02-17-41 - commons.utils - INFO - Silver data (after transformation) stats - Rows: 0, Columns: 18
+[2026-05-18T02:17:41.700+0000] {spark_submit.py:536} INFO - 26-05-18 02-17-41 - __main__ - INFO - Writing to: s3a://warehouse/silver
+[2026-05-18T02:17:50.900+0000] {spark_submit.py:536} INFO - 26-05-18 02-17-50 - commons.utils - INFO - Silver data (incremental batch) stats - Rows: 0, Columns: 18
+[2026-05-18T02:17:50.904+0000] {spark_submit.py:536} INFO - 26-05-18 02-17-50 - __main__ - INFO - Silver transformation completed successfully
+[2026-05-18T02:17:51.193+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-18T02:17:51.194+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=retail_sales_pipeline, task_id=silver_transformation, run_id=scheduled__2026-05-18T02:05:00+00:00, execution_date=20260518T020500, start_date=20260518T021452, end_date=20260518T021751
+[2026-05-18T02:17:51.234+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-18T02:17:51.265+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-18T02:17:51.272+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

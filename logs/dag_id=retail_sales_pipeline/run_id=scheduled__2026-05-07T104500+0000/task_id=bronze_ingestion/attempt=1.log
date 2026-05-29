@@ -1,0 +1,64 @@
+[2026-05-07T10:50:02.384+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T10:50:02.399+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T10:45:00+00:00 [queued]>
+[2026-05-07T10:50:02.407+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T10:45:00+00:00 [queued]>
+[2026-05-07T10:50:02.408+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-07T10:50:02.420+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): bronze_ingestion> on 2026-05-07 10:45:00+00:00
+[2026-05-07T10:50:02.426+0000] {standard_task_runner.py:72} INFO - Started process 8708 to run task
+[2026-05-07T10:50:02.428+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'bronze_ingestion', 'scheduled__2026-05-07T10:45:00+00:00', '--job-id', '45', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpc7hemlv_']
+[2026-05-07T10:50:02.429+0000] {standard_task_runner.py:105} INFO - Job 45: Subtask bronze_ingestion
+[2026-05-07T10:50:02.472+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T10:45:00+00:00 [running]> on host 9c86a86036b4
+[2026-05-07T10:50:02.545+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='bronze_ingestion' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T10:45:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T10:45:00+00:00'
+[2026-05-07T10:50:02.547+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-07T10:50:02.558+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-07T10:50:02.560+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py
+[2026-05-07T10:50:02.571+0000] {spark_submit.py:536} INFO - /opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+[2026-05-07T10:50:04.963+0000] {spark_submit.py:536} INFO - 26-05-07 10-50-04 - __main__ - INFO - Starting bronze ingestion (APPEND MODE)...
+[2026-05-07T10:50:05.027+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-07T10:50:05.030+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T10:50:05.031+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkContext: Java version 17.0.19
+[2026-05-07T10:50:05.069+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-07T10:50:05.144+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO ResourceUtils: ==============================================================
+[2026-05-07T10:50:05.146+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-07T10:50:05.147+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO ResourceUtils: ==============================================================
+[2026-05-07T10:50:05.149+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkContext: Submitted application: SaleAnalytic-Pipeline
+[2026-05-07T10:50:05.162+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-07T10:50:05.168+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-07T10:50:05.170+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-07T10:50:05.212+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-07T10:50:05.215+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-07T10:50:05.218+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SecurityManager: Changing view acls groups to:
+[2026-05-07T10:50:05.220+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-07T10:50:05.221+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-07T10:50:05.463+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Utils: Successfully started service 'sparkDriver' on port 45375.
+[2026-05-07T10:50:05.485+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-07T10:50:05.522+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-07T10:50:05.534+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-07T10:50:05.536+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-07T10:50:05.540+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-07T10:50:05.558+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c459ad85-7b2e-49f7-9841-d75968ee9445
+[2026-05-07T10:50:05.573+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-07T10:50:05.590+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-07T10:50:05.720+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-07T10:50:05.806+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-07T10:50:05.901+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Executor: Starting executor ID driver on host 9c86a86036b4
+[2026-05-07T10:50:05.903+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Executor: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T10:50:05.904+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Executor: Java version 17.0.19
+[2026-05-07T10:50:05.909+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-07T10:50:05.910+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@22641117 for default.
+[2026-05-07T10:50:05.929+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46773.
+[2026-05-07T10:50:05.930+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO NettyBlockTransferService: Server created on 9c86a86036b4:46773
+[2026-05-07T10:50:05.931+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-07T10:50:05.935+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 9c86a86036b4, 46773, None)
+[2026-05-07T10:50:05.939+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO BlockManagerMasterEndpoint: Registering block manager 9c86a86036b4:46773 with 434.4 MiB RAM, BlockManagerId(driver, 9c86a86036b4, 46773, None)
+[2026-05-07T10:50:05.941+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 9c86a86036b4, 46773, None)
+[2026-05-07T10:50:05.942+0000] {spark_submit.py:536} INFO - 26/05/07 10:50:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 9c86a86036b4, 46773, None)
+[2026-05-07T10:50:06.205+0000] {spark_submit.py:536} INFO - 26-05-07 10-50-06 - commons.utils - INFO - Spark session created: SaleAnalytic-Pipeline
+[2026-05-07T10:50:06.206+0000] {spark_submit.py:536} INFO - 26-05-07 10-50-06 - __main__ - INFO - Reading from: /opt/airflow/data/raw/retail_sales_raw.csv
+[2026-05-07T10:50:07.456+0000] {spark_submit.py:536} INFO - 26-05-07 10-50-07 - __main__ - INFO - Writing to: /opt/airflow/data/bronze/retail_sales.parquet
+[2026-05-07T10:50:10.783+0000] {spark_submit.py:536} INFO - 26-05-07 10-50-10 - commons.utils - INFO - Bronze data (after append) stats - Rows: 500, Columns: 16
+[2026-05-07T10:50:10.786+0000] {spark_submit.py:536} INFO - 26-05-07 10-50-10 - __main__ - INFO - Bronze ingestion completed successfully
+[2026-05-07T10:50:11.000+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-07T10:50:11.002+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=retail_sales_pipeline, task_id=bronze_ingestion, run_id=scheduled__2026-05-07T10:45:00+00:00, execution_date=20260507T104500, start_date=20260507T105002, end_date=20260507T105011
+[2026-05-07T10:50:11.058+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T10:50:11.091+0000] {taskinstance.py:3895} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T10:50:11.098+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

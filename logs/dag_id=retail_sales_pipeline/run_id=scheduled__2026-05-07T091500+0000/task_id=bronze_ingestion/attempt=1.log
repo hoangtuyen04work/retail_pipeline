@@ -1,0 +1,414 @@
+[2026-05-07T09:20:02.217+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T09:20:02.237+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T09:15:00+00:00 [queued]>
+[2026-05-07T09:20:02.246+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T09:15:00+00:00 [queued]>
+[2026-05-07T09:20:02.247+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-07T09:20:02.262+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): bronze_ingestion> on 2026-05-07 09:15:00+00:00
+[2026-05-07T09:20:02.267+0000] {standard_task_runner.py:72} INFO - Started process 753 to run task
+[2026-05-07T09:20:02.270+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'bronze_ingestion', 'scheduled__2026-05-07T09:15:00+00:00', '--job-id', '18', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpkkkg14tt']
+[2026-05-07T09:20:02.272+0000] {standard_task_runner.py:105} INFO - Job 18: Subtask bronze_ingestion
+[2026-05-07T09:20:02.320+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T09:15:00+00:00 [running]> on host 40dc74ef064b
+[2026-05-07T09:20:02.395+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='bronze_ingestion' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T09:15:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T09:15:00+00:00'
+[2026-05-07T09:20:02.396+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-07T09:20:02.416+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-07T09:20:02.420+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py
+[2026-05-07T09:20:02.435+0000] {spark_submit.py:536} INFO - /opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+[2026-05-07T09:20:05.841+0000] {spark_submit.py:536} INFO - 26-05-07 09-20-05 - __main__ - INFO - Starting bronze ingestion (APPEND MODE)...
+[2026-05-07T09:20:05.941+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:05 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-07T09:20:05.944+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:05 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T09:20:05.946+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:05 INFO SparkContext: Java version 17.0.19
+[2026-05-07T09:20:06.006+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-07T09:20:06.140+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO ResourceUtils: ==============================================================
+[2026-05-07T09:20:06.143+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-07T09:20:06.146+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO ResourceUtils: ==============================================================
+[2026-05-07T09:20:06.148+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SparkContext: Submitted application: SaleAnalytic-Pipeline
+[2026-05-07T09:20:06.186+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-07T09:20:06.203+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-07T09:20:06.207+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-07T09:20:06.323+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-07T09:20:06.325+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-07T09:20:06.327+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SecurityManager: Changing view acls groups to:
+[2026-05-07T09:20:06.329+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-07T09:20:06.331+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-07T09:20:06.627+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO Utils: Successfully started service 'sparkDriver' on port 46259.
+[2026-05-07T09:20:06.670+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-07T09:20:06.733+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-07T09:20:06.762+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-07T09:20:06.764+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-07T09:20:06.769+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-07T09:20:06.800+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-9de683a0-d653-457f-a254-0ab56784adf8
+[2026-05-07T09:20:06.822+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-07T09:20:06.843+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:06 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-07T09:20:07.018+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-07T09:20:07.127+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-07T09:20:07.420+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO Executor: Starting executor ID driver on host 40dc74ef064b
+[2026-05-07T09:20:07.423+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO Executor: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T09:20:07.427+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO Executor: Java version 17.0.19
+[2026-05-07T09:20:07.440+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-07T09:20:07.442+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@669f304a for default.
+[2026-05-07T09:20:07.478+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42965.
+[2026-05-07T09:20:07.480+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO NettyBlockTransferService: Server created on 40dc74ef064b:42965
+[2026-05-07T09:20:07.482+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-07T09:20:07.490+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 40dc74ef064b, 42965, None)
+[2026-05-07T09:20:07.495+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO BlockManagerMasterEndpoint: Registering block manager 40dc74ef064b:42965 with 434.4 MiB RAM, BlockManagerId(driver, 40dc74ef064b, 42965, None)
+[2026-05-07T09:20:07.499+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 40dc74ef064b, 42965, None)
+[2026-05-07T09:20:07.502+0000] {spark_submit.py:536} INFO - 26/05/07 09:20:07 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 40dc74ef064b, 42965, None)
+[2026-05-07T09:20:08.056+0000] {spark_submit.py:536} INFO - 26-05-07 09-20-08 - commons.utils - INFO - Spark session created: SaleAnalytic-Pipeline
+[2026-05-07T09:20:08.058+0000] {spark_submit.py:536} INFO - 26-05-07 09-20-08 - __main__ - INFO - Reading from: /opt/airflow/data/raw/retail_sales_raw.csv
+[2026-05-07T09:20:10.482+0000] {spark_submit.py:536} INFO - 26-05-07 09-20-10 - __main__ - INFO - Writing to: /opt/airflow/data/bronze/retail_sales.parquet
+[2026-05-07T09:20:10.606+0000] {spark_submit.py:536} INFO - 26-05-07 09-20-10 - __main__ - ERROR - Error during bronze ingestion: An error occurred while calling o54.parquet.
+[2026-05-07T09:20:10.608+0000] {spark_submit.py:536} INFO - : java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:20:10.610+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-07T09:20:10.611+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-07T09:20:10.613+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-07T09:20:10.614+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-07T09:20:10.615+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-07T09:20:10.617+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-07T09:20:10.618+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-07T09:20:10.620+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-07T09:20:10.621+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWritingFileFormat(DataSource.scala:454)
+[2026-05-07T09:20:10.623+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWriting(DataSource.scala:530)
+[2026-05-07T09:20:10.626+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:388)
+[2026-05-07T09:20:10.628+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:361)
+[2026-05-07T09:20:10.630+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:240)
+[2026-05-07T09:20:10.631+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:792)
+[2026-05-07T09:20:10.633+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-07T09:20:10.635+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-07T09:20:10.636+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-07T09:20:10.637+0000] {spark_submit.py:536} INFO - at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-07T09:20:10.638+0000] {spark_submit.py:536} INFO - at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-07T09:20:10.640+0000] {spark_submit.py:536} INFO - at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-07T09:20:10.642+0000] {spark_submit.py:536} INFO - at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-07T09:20:10.644+0000] {spark_submit.py:536} INFO - at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-07T09:20:10.645+0000] {spark_submit.py:536} INFO - at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-07T09:20:10.647+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-07T09:20:10.648+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-07T09:20:10.650+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-07T09:20:10.651+0000] {spark_submit.py:536} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:20:10.653+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-07T09:20:10.654+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-07T09:20:10.656+0000] {spark_submit.py:536} INFO - ... 25 more
+[2026-05-07T09:20:10.658+0000] {spark_submit.py:536} INFO - 
+[2026-05-07T09:20:10.659+0000] {spark_submit.py:536} INFO - Traceback (most recent call last):
+[2026-05-07T09:20:10.661+0000] {spark_submit.py:536} INFO - File "/opt/airflow/jobs/bronze/job.py", line 53, in <module>
+[2026-05-07T09:20:10.662+0000] {spark_submit.py:536} INFO - run_bronze_ingestion()
+[2026-05-07T09:20:10.664+0000] {spark_submit.py:536} INFO - File "/opt/airflow/jobs/bronze/job.py", line 42, in run_bronze_ingestion
+[2026-05-07T09:20:10.666+0000] {spark_submit.py:536} INFO - bronze_df.write.mode("overwrite").parquet("s3a://warehouse/test-data")
+[2026-05-07T09:20:10.667+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1721, in parquet
+[2026-05-07T09:20:10.669+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+[2026-05-07T09:20:10.670+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+[2026-05-07T09:20:10.672+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+[2026-05-07T09:20:10.674+0000] {spark_submit.py:536} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling o54.parquet.
+[2026-05-07T09:20:10.676+0000] {spark_submit.py:536} INFO - : java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:20:10.677+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-07T09:20:10.679+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-07T09:20:10.681+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-07T09:20:10.682+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-07T09:20:10.684+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-07T09:20:10.686+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-07T09:20:10.688+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-07T09:20:10.690+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-07T09:20:10.692+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWritingFileFormat(DataSource.scala:454)
+[2026-05-07T09:20:10.693+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWriting(DataSource.scala:530)
+[2026-05-07T09:20:10.695+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:388)
+[2026-05-07T09:20:10.697+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:361)
+[2026-05-07T09:20:10.698+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:240)
+[2026-05-07T09:20:10.700+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:792)
+[2026-05-07T09:20:10.701+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-07T09:20:10.703+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-07T09:20:10.705+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-07T09:20:10.706+0000] {spark_submit.py:536} INFO - at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-07T09:20:10.708+0000] {spark_submit.py:536} INFO - at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-07T09:20:10.709+0000] {spark_submit.py:536} INFO - at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-07T09:20:10.711+0000] {spark_submit.py:536} INFO - at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-07T09:20:10.713+0000] {spark_submit.py:536} INFO - at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-07T09:20:10.715+0000] {spark_submit.py:536} INFO - at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-07T09:20:10.716+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-07T09:20:10.718+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-07T09:20:10.720+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-07T09:20:10.721+0000] {spark_submit.py:536} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:20:10.723+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-07T09:20:10.725+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-07T09:20:10.727+0000] {spark_submit.py:536} INFO - ... 25 more
+[2026-05-07T09:20:10.729+0000] {spark_submit.py:536} INFO - 
+[2026-05-07T09:20:10.844+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-07T09:20:10.857+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=retail_sales_pipeline, task_id=bronze_ingestion, run_id=scheduled__2026-05-07T09:15:00+00:00, execution_date=20260507T091500, start_date=20260507T092002, end_date=20260507T092010
+[2026-05-07T09:20:10.885+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-07T09:20:10.886+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 18 for task bronze_ingestion (Cannot execute: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.; 753)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-07T09:20:10.936+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-05-07T09:20:10.967+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T09:20:10.973+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-05-07T09:21:23.173+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T09:21:23.189+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T09:15:00+00:00 [queued]>
+[2026-05-07T09:21:23.197+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T09:15:00+00:00 [queued]>
+[2026-05-07T09:21:23.198+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-07T09:21:23.210+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): bronze_ingestion> on 2026-05-07 09:15:00+00:00
+[2026-05-07T09:21:23.215+0000] {standard_task_runner.py:72} INFO - Started process 1092 to run task
+[2026-05-07T09:21:23.217+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'bronze_ingestion', 'scheduled__2026-05-07T09:15:00+00:00', '--job-id', '21', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpyvb2mji_']
+[2026-05-07T09:21:23.219+0000] {standard_task_runner.py:105} INFO - Job 21: Subtask bronze_ingestion
+[2026-05-07T09:21:23.272+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-07T09:15:00+00:00 [running]> on host 40dc74ef064b
+[2026-05-07T09:21:23.388+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='bronze_ingestion' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T09:15:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T09:15:00+00:00'
+[2026-05-07T09:21:23.390+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-07T09:21:23.405+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-07T09:21:23.409+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py
+[2026-05-07T09:21:23.421+0000] {spark_submit.py:536} INFO - /opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+[2026-05-07T09:21:27.463+0000] {spark_submit.py:536} INFO - 26-05-07 09-21-27 - __main__ - INFO - Starting bronze ingestion (APPEND MODE)...
+[2026-05-07T09:21:27.546+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-07T09:21:27.549+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T09:21:27.550+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SparkContext: Java version 17.0.19
+[2026-05-07T09:21:27.603+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-07T09:21:27.728+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO ResourceUtils: ==============================================================
+[2026-05-07T09:21:27.730+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-07T09:21:27.732+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO ResourceUtils: ==============================================================
+[2026-05-07T09:21:27.733+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SparkContext: Submitted application: SaleAnalytic-Pipeline
+[2026-05-07T09:21:27.753+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-07T09:21:27.763+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-07T09:21:27.765+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-07T09:21:27.831+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-07T09:21:27.834+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-07T09:21:27.835+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SecurityManager: Changing view acls groups to:
+[2026-05-07T09:21:27.838+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-07T09:21:27.840+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-07T09:21:28.166+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Utils: Successfully started service 'sparkDriver' on port 34851.
+[2026-05-07T09:21:28.201+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-07T09:21:28.250+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-07T09:21:28.278+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-07T09:21:28.280+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-07T09:21:28.287+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-07T09:21:28.320+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-50f3ff83-ab59-4258-9c96-4bf6aee1cdaf
+[2026-05-07T09:21:28.344+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-07T09:21:28.371+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-07T09:21:28.538+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-07T09:21:28.618+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-07T09:21:28.743+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Executor: Starting executor ID driver on host 40dc74ef064b
+[2026-05-07T09:21:28.745+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Executor: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T09:21:28.747+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Executor: Java version 17.0.19
+[2026-05-07T09:21:28.755+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-07T09:21:28.757+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@1b41749e for default.
+[2026-05-07T09:21:28.778+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35687.
+[2026-05-07T09:21:28.779+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO NettyBlockTransferService: Server created on 40dc74ef064b:35687
+[2026-05-07T09:21:28.781+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-07T09:21:28.788+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 40dc74ef064b, 35687, None)
+[2026-05-07T09:21:28.792+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO BlockManagerMasterEndpoint: Registering block manager 40dc74ef064b:35687 with 434.4 MiB RAM, BlockManagerId(driver, 40dc74ef064b, 35687, None)
+[2026-05-07T09:21:28.795+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 40dc74ef064b, 35687, None)
+[2026-05-07T09:21:28.796+0000] {spark_submit.py:536} INFO - 26/05/07 09:21:28 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 40dc74ef064b, 35687, None)
+[2026-05-07T09:21:29.186+0000] {spark_submit.py:536} INFO - 26-05-07 09-21-29 - commons.utils - INFO - Spark session created: SaleAnalytic-Pipeline
+[2026-05-07T09:21:29.188+0000] {spark_submit.py:536} INFO - 26-05-07 09-21-29 - __main__ - INFO - Reading from: /opt/airflow/data/raw/retail_sales_raw.csv
+[2026-05-07T09:21:31.145+0000] {spark_submit.py:536} INFO - 26-05-07 09-21-31 - __main__ - INFO - Writing to: /opt/airflow/data/bronze/retail_sales.parquet
+[2026-05-07T09:21:31.232+0000] {spark_submit.py:536} INFO - 26-05-07 09-21-31 - __main__ - ERROR - Error during bronze ingestion: An error occurred while calling o54.parquet.
+[2026-05-07T09:21:31.233+0000] {spark_submit.py:536} INFO - : java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:21:31.235+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-07T09:21:31.236+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-07T09:21:31.237+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-07T09:21:31.238+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-07T09:21:31.239+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-07T09:21:31.240+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-07T09:21:31.242+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-07T09:21:31.244+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-07T09:21:31.245+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWritingFileFormat(DataSource.scala:454)
+[2026-05-07T09:21:31.247+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWriting(DataSource.scala:530)
+[2026-05-07T09:21:31.248+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:388)
+[2026-05-07T09:21:31.251+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:361)
+[2026-05-07T09:21:31.253+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:240)
+[2026-05-07T09:21:31.255+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:792)
+[2026-05-07T09:21:31.257+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-07T09:21:31.258+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-07T09:21:31.259+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-07T09:21:31.261+0000] {spark_submit.py:536} INFO - at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-07T09:21:31.262+0000] {spark_submit.py:536} INFO - at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-07T09:21:31.263+0000] {spark_submit.py:536} INFO - at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-07T09:21:31.264+0000] {spark_submit.py:536} INFO - at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-07T09:21:31.266+0000] {spark_submit.py:536} INFO - at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-07T09:21:31.267+0000] {spark_submit.py:536} INFO - at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-07T09:21:31.268+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-07T09:21:31.269+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-07T09:21:31.271+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-07T09:21:31.272+0000] {spark_submit.py:536} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:21:31.273+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-07T09:21:31.274+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-07T09:21:31.276+0000] {spark_submit.py:536} INFO - ... 25 more
+[2026-05-07T09:21:31.278+0000] {spark_submit.py:536} INFO - 
+[2026-05-07T09:21:31.279+0000] {spark_submit.py:536} INFO - Traceback (most recent call last):
+[2026-05-07T09:21:31.280+0000] {spark_submit.py:536} INFO - File "/opt/airflow/jobs/bronze/job.py", line 53, in <module>
+[2026-05-07T09:21:31.281+0000] {spark_submit.py:536} INFO - run_bronze_ingestion()
+[2026-05-07T09:21:31.282+0000] {spark_submit.py:536} INFO - File "/opt/airflow/jobs/bronze/job.py", line 42, in run_bronze_ingestion
+[2026-05-07T09:21:31.283+0000] {spark_submit.py:536} INFO - bronze_df.write.mode("overwrite").parquet("s3a://warehouse/test-data")
+[2026-05-07T09:21:31.285+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1721, in parquet
+[2026-05-07T09:21:31.286+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+[2026-05-07T09:21:31.287+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+[2026-05-07T09:21:31.288+0000] {spark_submit.py:536} INFO - File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+[2026-05-07T09:21:31.289+0000] {spark_submit.py:536} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling o54.parquet.
+[2026-05-07T09:21:31.290+0000] {spark_submit.py:536} INFO - : java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:21:31.291+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-07T09:21:31.292+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-07T09:21:31.293+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-07T09:21:31.294+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-07T09:21:31.296+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-07T09:21:31.296+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-07T09:21:31.297+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-07T09:21:31.298+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-07T09:21:31.299+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWritingFileFormat(DataSource.scala:454)
+[2026-05-07T09:21:31.300+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.execution.datasources.DataSource.planForWriting(DataSource.scala:530)
+[2026-05-07T09:21:31.301+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:388)
+[2026-05-07T09:21:31.302+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:361)
+[2026-05-07T09:21:31.303+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:240)
+[2026-05-07T09:21:31.305+0000] {spark_submit.py:536} INFO - at org.apache.spark.sql.DataFrameWriter.parquet(DataFrameWriter.scala:792)
+[2026-05-07T09:21:31.306+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-07T09:21:31.307+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-07T09:21:31.308+0000] {spark_submit.py:536} INFO - at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-07T09:21:31.309+0000] {spark_submit.py:536} INFO - at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-07T09:21:31.310+0000] {spark_submit.py:536} INFO - at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-07T09:21:31.311+0000] {spark_submit.py:536} INFO - at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-07T09:21:31.312+0000] {spark_submit.py:536} INFO - at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-07T09:21:31.314+0000] {spark_submit.py:536} INFO - at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-07T09:21:31.315+0000] {spark_submit.py:536} INFO - at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-07T09:21:31.317+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-07T09:21:31.319+0000] {spark_submit.py:536} INFO - at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-07T09:21:31.320+0000] {spark_submit.py:536} INFO - at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-07T09:21:31.321+0000] {spark_submit.py:536} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-07T09:21:31.323+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-07T09:21:31.324+0000] {spark_submit.py:536} INFO - at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-07T09:21:31.327+0000] {spark_submit.py:536} INFO - ... 25 more
+[2026-05-07T09:21:31.328+0000] {spark_submit.py:536} INFO - 
+[2026-05-07T09:21:31.440+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-07T09:21:31.450+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=retail_sales_pipeline, task_id=bronze_ingestion, run_id=scheduled__2026-05-07T09:15:00+00:00, execution_date=20260507T091500, start_date=20260507T092123, end_date=20260507T092131
+[2026-05-07T09:21:31.470+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-07T09:21:31.472+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 21 for task bronze_ingestion (Cannot execute: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.; 1092)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-07T09:21:31.487+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-05-07T09:21:31.514+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T09:21:31.520+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

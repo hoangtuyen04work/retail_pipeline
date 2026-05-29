@@ -1,0 +1,136 @@
+[2026-05-17T15:19:58.590+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-17T15:19:58.667+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-17T15:10:00+00:00 [queued]>
+[2026-05-17T15:19:58.701+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-17T15:10:00+00:00 [queued]>
+[2026-05-17T15:19:58.703+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-17T15:19:58.745+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): bronze_ingestion> on 2026-05-17 15:10:00+00:00
+[2026-05-17T15:19:58.771+0000] {standard_task_runner.py:72} INFO - Started process 57 to run task
+[2026-05-17T15:19:58.872+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'bronze_ingestion', 'scheduled__2026-05-17T15:10:00+00:00', '--job-id', '23', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpe7ar1fpq']
+[2026-05-17T15:19:58.878+0000] {standard_task_runner.py:105} INFO - Job 23: Subtask bronze_ingestion
+[2026-05-17T15:19:59.210+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.bronze_ingestion scheduled__2026-05-17T15:10:00+00:00 [running]> on host 6bef09de22ed
+[2026-05-17T15:19:59.698+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='bronze_ingestion' AIRFLOW_CTX_EXECUTION_DATE='2026-05-17T15:10:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-17T15:10:00+00:00'
+[2026-05-17T15:19:59.719+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-17T15:19:59.809+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-17T15:19:59.815+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --jars /opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --packages io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py
+[2026-05-17T15:20:09.735+0000] {spark_submit.py:536} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-05-17T15:20:10.203+0000] {spark_submit.py:536} INFO - Ivy Default Cache set to: /home/airflow/.ivy2/cache
+[2026-05-17T15:20:10.208+0000] {spark_submit.py:536} INFO - The jars for the packages stored in: /home/airflow/.ivy2/jars
+[2026-05-17T15:20:10.221+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-05-17T15:20:10.225+0000] {spark_submit.py:536} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-825c2c54-57fd-40e7-830e-07b590905750;1.0
+[2026-05-17T15:20:10.229+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-17T15:20:12.526+0000] {spark_submit.py:536} INFO - found io.delta#delta-spark_2.12;3.1.0 in central
+[2026-05-17T15:20:12.785+0000] {spark_submit.py:536} INFO - found io.delta#delta-storage;3.1.0 in central
+[2026-05-17T15:20:14.796+0000] {spark_submit.py:536} INFO - found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-05-17T15:20:14.888+0000] {spark_submit.py:536} INFO - downloading https://repo1.maven.org/maven2/io/delta/delta-spark_2.12/3.1.0/delta-spark_2.12-3.1.0.jar ...
+[2026-05-17T15:20:15.905+0000] {spark_submit.py:536} INFO - [SUCCESSFUL ] io.delta#delta-spark_2.12;3.1.0!delta-spark_2.12.jar (1075ms)
+[2026-05-17T15:20:15.978+0000] {spark_submit.py:536} INFO - downloading https://repo1.maven.org/maven2/io/delta/delta-storage/3.1.0/delta-storage-3.1.0.jar ...
+[2026-05-17T15:20:16.040+0000] {spark_submit.py:536} INFO - [SUCCESSFUL ] io.delta#delta-storage;3.1.0!delta-storage.jar (122ms)
+[2026-05-17T15:20:16.119+0000] {spark_submit.py:536} INFO - downloading https://repo1.maven.org/maven2/org/antlr/antlr4-runtime/4.9.3/antlr4-runtime-4.9.3.jar ...
+[2026-05-17T15:20:16.235+0000] {spark_submit.py:536} INFO - [SUCCESSFUL ] org.antlr#antlr4-runtime;4.9.3!antlr4-runtime.jar (179ms)
+[2026-05-17T15:20:16.248+0000] {spark_submit.py:536} INFO - :: resolution report :: resolve 4602ms :: artifacts dl 1409ms
+[2026-05-17T15:20:16.249+0000] {spark_submit.py:536} INFO - :: modules in use:
+[2026-05-17T15:20:16.253+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12;3.1.0 from central in [default]
+[2026-05-17T15:20:16.261+0000] {spark_submit.py:536} INFO - io.delta#delta-storage;3.1.0 from central in [default]
+[2026-05-17T15:20:16.271+0000] {spark_submit.py:536} INFO - org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-05-17T15:20:16.276+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-17T15:20:16.280+0000] {spark_submit.py:536} INFO - |                  |            modules            ||   artifacts   |
+[2026-05-17T15:20:16.282+0000] {spark_submit.py:536} INFO - |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-05-17T15:20:16.284+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-17T15:20:16.288+0000] {spark_submit.py:536} INFO - |      default     |   3   |   3   |   3   |   0   ||   3   |   3   |
+[2026-05-17T15:20:16.294+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-17T15:20:16.310+0000] {spark_submit.py:536} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-825c2c54-57fd-40e7-830e-07b590905750
+[2026-05-17T15:20:16.315+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-17T15:20:16.323+0000] {spark_submit.py:536} INFO - Exception in thread "main" java.lang.RuntimeException: problem during retrieve of org.apache.spark#spark-submit-parent-825c2c54-57fd-40e7-830e-07b590905750: java.io.FileNotFoundException: /home/airflow/.ivy2/cache/io.delta/delta-spark_2.12/jars/delta-spark_2.12-3.1.0.jar (No such file or directory)
+[2026-05-17T15:20:16.326+0000] {spark_submit.py:536} INFO - at org.apache.ivy.core.retrieve.RetrieveEngine.retrieve(RetrieveEngine.java:238)
+[2026-05-17T15:20:16.327+0000] {spark_submit.py:536} INFO - at org.apache.ivy.Ivy.retrieve(Ivy.java:561)
+[2026-05-17T15:20:16.330+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmitUtils$.resolveMavenCoordinates(SparkSubmit.scala:1543)
+[2026-05-17T15:20:16.334+0000] {spark_submit.py:536} INFO - at org.apache.spark.util.DependencyUtils$.resolveMavenDependencies(DependencyUtils.scala:185)
+[2026-05-17T15:20:16.336+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:334)
+[2026-05-17T15:20:16.337+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+[2026-05-17T15:20:16.339+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+[2026-05-17T15:20:16.341+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+[2026-05-17T15:20:16.342+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+[2026-05-17T15:20:16.349+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+[2026-05-17T15:20:16.351+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+[2026-05-17T15:20:16.354+0000] {spark_submit.py:536} INFO - at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+[2026-05-17T15:20:16.357+0000] {spark_submit.py:536} INFO - Caused by: java.io.FileNotFoundException: /home/airflow/.ivy2/cache/io.delta/delta-spark_2.12/jars/delta-spark_2.12-3.1.0.jar (No such file or directory)
+[2026-05-17T15:20:16.360+0000] {spark_submit.py:536} INFO - at java.base/java.io.FileInputStream.open0(Native Method)
+[2026-05-17T15:20:16.363+0000] {spark_submit.py:536} INFO - at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+[2026-05-17T15:20:16.381+0000] {spark_submit.py:536} INFO - at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+[2026-05-17T15:20:16.385+0000] {spark_submit.py:536} INFO - at org.apache.ivy.util.FileUtil.copy(FileUtil.java:190)
+[2026-05-17T15:20:16.392+0000] {spark_submit.py:536} INFO - at org.apache.ivy.core.retrieve.RetrieveEngine.retrieve(RetrieveEngine.java:171)
+[2026-05-17T15:20:16.397+0000] {spark_submit.py:536} INFO - ... 11 more
+[2026-05-17T15:20:16.432+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --jars /opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --packages io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-17T15:20:16.465+0000] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=retail_sales_pipeline, task_id=bronze_ingestion, run_id=scheduled__2026-05-17T15:10:00+00:00, execution_date=20260517T151000, start_date=20260517T151958, end_date=20260517T152016
+[2026-05-17T15:20:16.551+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-17T15:20:16.557+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 23 for task bronze_ingestion (Cannot execute: spark-submit --master spark-master:7077 --jars /opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --packages io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.; 57)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 467, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --jars /opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --packages io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/bronze/job.py. Error code is: 1.
+[2026-05-17T15:20:16.629+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-05-17T15:20:16.685+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-17T15:20:16.696+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

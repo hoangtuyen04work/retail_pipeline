@@ -1,0 +1,125 @@
+[2026-05-07T11:35:33.717+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-07T11:35:33.736+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-07T11:30:00+00:00 [queued]>
+[2026-05-07T11:35:33.746+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-07T11:30:00+00:00 [queued]>
+[2026-05-07T11:35:33.748+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-07T11:35:33.763+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): gold_aggregation> on 2026-05-07 11:30:00+00:00
+[2026-05-07T11:35:33.769+0000] {standard_task_runner.py:72} INFO - Started process 19124 to run task
+[2026-05-07T11:35:33.772+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'gold_aggregation', 'scheduled__2026-05-07T11:30:00+00:00', '--job-id', '92', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpqxo50t_f']
+[2026-05-07T11:35:33.774+0000] {standard_task_runner.py:105} INFO - Job 92: Subtask gold_aggregation
+[2026-05-07T11:35:33.830+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-07T11:30:00+00:00 [running]> on host 9c86a86036b4
+[2026-05-07T11:35:33.923+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='gold_aggregation' AIRFLOW_CTX_EXECUTION_DATE='2026-05-07T11:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-07T11:30:00+00:00'
+[2026-05-07T11:35:33.925+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-07T11:35:33.942+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-07T11:35:33.945+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262 --name arrow-spark /opt/airflow/jobs/gold/job.py
+[2026-05-07T11:35:33.960+0000] {spark_submit.py:536} INFO - /opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+[2026-05-07T11:35:36.013+0000] {spark_submit.py:536} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-05-07T11:35:36.101+0000] {spark_submit.py:536} INFO - Ivy Default Cache set to: /home/airflow/.ivy2/cache
+[2026-05-07T11:35:36.102+0000] {spark_submit.py:536} INFO - The jars for the packages stored in: /home/airflow/.ivy2/jars
+[2026-05-07T11:35:36.107+0000] {spark_submit.py:536} INFO - org.apache.hadoop#hadoop-aws added as a dependency
+[2026-05-07T11:35:36.109+0000] {spark_submit.py:536} INFO - com.amazonaws#aws-java-sdk-bundle added as a dependency
+[2026-05-07T11:35:36.111+0000] {spark_submit.py:536} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-6b0d9eba-0ee7-46fe-ac28-c8f50c942ea1;1.0
+[2026-05-07T11:35:36.113+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-07T11:35:36.291+0000] {spark_submit.py:536} INFO - found org.apache.hadoop#hadoop-aws;3.3.4 in central
+[2026-05-07T11:35:36.322+0000] {spark_submit.py:536} INFO - found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+[2026-05-07T11:35:36.344+0000] {spark_submit.py:536} INFO - found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+[2026-05-07T11:35:36.363+0000] {spark_submit.py:536} INFO - :: resolution report :: resolve 247ms :: artifacts dl 8ms
+[2026-05-07T11:35:36.365+0000] {spark_submit.py:536} INFO - :: modules in use:
+[2026-05-07T11:35:36.367+0000] {spark_submit.py:536} INFO - com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+[2026-05-07T11:35:36.369+0000] {spark_submit.py:536} INFO - org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+[2026-05-07T11:35:36.370+0000] {spark_submit.py:536} INFO - org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+[2026-05-07T11:35:36.372+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-07T11:35:36.373+0000] {spark_submit.py:536} INFO - |                  |            modules            ||   artifacts   |
+[2026-05-07T11:35:36.375+0000] {spark_submit.py:536} INFO - |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-05-07T11:35:36.377+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-07T11:35:36.378+0000] {spark_submit.py:536} INFO - |      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+[2026-05-07T11:35:36.379+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-07T11:35:36.381+0000] {spark_submit.py:536} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-6b0d9eba-0ee7-46fe-ac28-c8f50c942ea1
+[2026-05-07T11:35:36.383+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-07T11:35:36.384+0000] {spark_submit.py:536} INFO - 0 artifacts copied, 3 already retrieved (0kB/8ms)
+[2026-05-07T11:35:36.597+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-07T11:35:38.340+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-38 - __main__ - INFO - Starting gold layer analytics (MERGE/UPSERT MODE)...
+[2026-05-07T11:35:38.472+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-07T11:35:38.474+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T11:35:38.476+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SparkContext: Java version 17.0.19
+[2026-05-07T11:35:38.499+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO ResourceUtils: ==============================================================
+[2026-05-07T11:35:38.501+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-07T11:35:38.503+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO ResourceUtils: ==============================================================
+[2026-05-07T11:35:38.504+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SparkContext: Submitted application: GoldAnalytics
+[2026-05-07T11:35:38.526+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-07T11:35:38.535+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-07T11:35:38.537+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-07T11:35:38.593+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-07T11:35:38.595+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-07T11:35:38.597+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SecurityManager: Changing view acls groups to:
+[2026-05-07T11:35:38.599+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-07T11:35:38.600+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-07T11:35:38.829+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO Utils: Successfully started service 'sparkDriver' on port 43537.
+[2026-05-07T11:35:38.865+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-07T11:35:38.920+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-07T11:35:38.939+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-07T11:35:38.941+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-07T11:35:38.945+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-07T11:35:38.966+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ef01f05d-6c26-4108-815b-f0922d297a31
+[2026-05-07T11:35:38.983+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:38 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-07T11:35:39.011+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-07T11:35:39.139+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-07T11:35:39.207+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-07T11:35:39.259+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://9c86a86036b4:43537/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1778153738465
+[2026-05-07T11:35:39.261+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://9c86a86036b4:43537/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1778153738465
+[2026-05-07T11:35:39.263+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://9c86a86036b4:43537/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1778153738465
+[2026-05-07T11:35:39.267+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at file:///home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1778153738465
+[2026-05-07T11:35:39.271+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Utils: Copying /home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.apache.hadoop_hadoop-aws-3.3.4.jar
+[2026-05-07T11:35:39.285+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at file:///home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1778153738465
+[2026-05-07T11:35:39.287+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Utils: Copying /home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+[2026-05-07T11:35:39.701+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at file:///home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1778153738465
+[2026-05-07T11:35:39.703+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Utils: Copying /home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+[2026-05-07T11:35:39.781+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Executor: Starting executor ID driver on host 9c86a86036b4
+[2026-05-07T11:35:39.783+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Executor: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-07T11:35:39.785+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Executor: Java version 17.0.19
+[2026-05-07T11:35:39.795+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-07T11:35:39.797+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@1eb3ef for default.
+[2026-05-07T11:35:39.821+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:39 INFO Executor: Fetching file:///home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1778153738465
+[2026-05-07T11:35:40.002+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Utils: /home/airflow/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar has been previously copied to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+[2026-05-07T11:35:40.006+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Executor: Fetching file:///home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1778153738465
+[2026-05-07T11:35:40.008+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Utils: /home/airflow/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar has been previously copied to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+[2026-05-07T11:35:40.012+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Executor: Fetching file:///home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1778153738465
+[2026-05-07T11:35:40.017+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Utils: /home/airflow/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar has been previously copied to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.apache.hadoop_hadoop-aws-3.3.4.jar
+[2026-05-07T11:35:40.024+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Executor: Fetching spark://9c86a86036b4:43537/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1778153738465
+[2026-05-07T11:35:40.063+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO TransportClientFactory: Successfully created connection to 9c86a86036b4/172.21.0.4:43537 after 23 ms (0 ms spent in bootstraps)
+[2026-05-07T11:35:40.069+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Utils: Fetching spark://9c86a86036b4:43537/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/fetchFileTemp8897041677638410186.tmp
+[2026-05-07T11:35:40.094+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Utils: /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/fetchFileTemp8897041677638410186.tmp has been previously copied to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.apache.hadoop_hadoop-aws-3.3.4.jar
+[2026-05-07T11:35:40.101+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Executor: Adding file:/tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.apache.hadoop_hadoop-aws-3.3.4.jar to class loader default
+[2026-05-07T11:35:40.103+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Executor: Fetching spark://9c86a86036b4:43537/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1778153738465
+[2026-05-07T11:35:40.104+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:40 INFO Utils: Fetching spark://9c86a86036b4:43537/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/fetchFileTemp6671974111947405670.tmp
+[2026-05-07T11:35:41.126+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO Utils: /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/fetchFileTemp6671974111947405670.tmp has been previously copied to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+[2026-05-07T11:35:41.270+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO Executor: Adding file:/tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to class loader default
+[2026-05-07T11:35:41.272+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO Executor: Fetching spark://9c86a86036b4:43537/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1778153738465
+[2026-05-07T11:35:41.274+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO Utils: Fetching spark://9c86a86036b4:43537/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/fetchFileTemp4547944203225087515.tmp
+[2026-05-07T11:35:41.277+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO Utils: /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/fetchFileTemp4547944203225087515.tmp has been previously copied to /tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+[2026-05-07T11:35:41.282+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO Executor: Adding file:/tmp/spark-5201abbe-b6ac-461f-9c95-b6320815cf66/userFiles-fdd9fb6f-5232-46ef-9c08-f86ca1a2bc47/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to class loader default
+[2026-05-07T11:35:41.294+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46661.
+[2026-05-07T11:35:41.295+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO NettyBlockTransferService: Server created on 9c86a86036b4:46661
+[2026-05-07T11:35:41.297+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-07T11:35:41.303+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 9c86a86036b4, 46661, None)
+[2026-05-07T11:35:41.307+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO BlockManagerMasterEndpoint: Registering block manager 9c86a86036b4:46661 with 434.4 MiB RAM, BlockManagerId(driver, 9c86a86036b4, 46661, None)
+[2026-05-07T11:35:41.310+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 9c86a86036b4, 46661, None)
+[2026-05-07T11:35:41.312+0000] {spark_submit.py:536} INFO - 26/05/07 11:35:41 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 9c86a86036b4, 46661, None)
+[2026-05-07T11:35:41.723+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-41 - commons.utils - INFO - Spark session created: GoldAnalytics
+[2026-05-07T11:35:41.725+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-41 - __main__ - INFO - Reading from: /opt/airflow/data/silver/retail_sales.parquet
+[2026-05-07T11:35:46.700+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-46 - commons.utils - INFO - Silver data stats - Rows: 1254, Columns: 17
+[2026-05-07T11:35:46.703+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-46 - __main__ - INFO - Calculating metrics...
+[2026-05-07T11:35:46.857+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-46 - __main__ - INFO - Aggregating daily metrics...
+[2026-05-07T11:35:46.962+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-46 - __main__ - INFO - Aggregating category metrics...
+[2026-05-07T11:35:47.033+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-47 - __main__ - INFO - Aggregating city metrics...
+[2026-05-07T11:35:47.115+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-47 - __main__ - INFO - Writing daily metrics to: /opt/airflow/data/gold/daily_sale_metrics.parquet
+[2026-05-07T11:35:50.494+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-50 - __main__ - INFO - Writing category metrics to: /opt/airflow/data/gold/product_category_performances.parquet
+[2026-05-07T11:35:52.413+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-52 - __main__ - INFO - Writing city metrics to: /opt/airflow/data/gold/city_level_metrics.parquet
+[2026-05-07T11:35:54.594+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-54 - commons.utils - INFO - Daily metrics stats - Rows: 63, Columns: 5
+[2026-05-07T11:35:54.751+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-54 - commons.utils - INFO - Category metrics stats - Rows: 5, Columns: 5
+[2026-05-07T11:35:54.934+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-54 - commons.utils - INFO - City metrics stats - Rows: 10, Columns: 5
+[2026-05-07T11:35:54.937+0000] {spark_submit.py:536} INFO - 26-05-07 11-35-54 - __main__ - INFO - Gold layer analytics completed successfully
+[2026-05-07T11:35:55.276+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-07T11:35:55.278+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=retail_sales_pipeline, task_id=gold_aggregation, run_id=scheduled__2026-05-07T11:30:00+00:00, execution_date=20260507T113000, start_date=20260507T113533, end_date=20260507T113555
+[2026-05-07T11:35:55.312+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-07T11:35:55.333+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-07T11:35:55.340+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

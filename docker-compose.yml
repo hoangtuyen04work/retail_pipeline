@@ -1,0 +1,169 @@
+version: "3.9"
+
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: docker/airflow/Dockerfile
+  env_file:
+    - .env
+  environment:
+    AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+
+    AIRFLOW__CELERY__BROKER_URL: redis://redis:6379/0
+    AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__WEBSERVER__SECRET_KEY: retail-secret-key
+
+    PYTHONPATH: /opt/airflow
+    PYSPARK_PYTHON: python3.11
+    PYSPARK_DRIVER_PYTHON: python3.11
+
+    # ✅ THÊM DÒNG NÀY (QUAN TRỌNG NHẤT)
+    AIRFLOW_CONN_SPARK_DEFAULT: spark://spark-master:7077
+
+
+  volumes:
+    - ./dag:/opt/airflow/dags
+    - ./data:/opt/airflow/data
+    - ./jobs:/opt/airflow/jobs
+    - ./commons:/opt/airflow/commons
+    - ./logs:/opt/airflow/logs
+
+services:
+
+  # 🟦 POSTGRES
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  # 🟨 REDIS
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # 🟪 INIT DB + USER
+  airflow-init:
+    <<: *airflow-common
+    restart: on-failure
+    depends_on:
+      - postgres
+      - redis
+    command: >
+      bash -c "
+      airflow db init &&
+      airflow users create
+      --username ${AIRFLOW_ADMIN_USER}
+      --password ${AIRFLOW_ADMIN_PASSWORD}
+      --firstname Data
+      --lastname Engineer
+      --role Admin
+      --email ${AIRFLOW_ADMIN_EMAIL}
+      "
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    restart: always
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin123
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+  # 🟩 WEBSERVER
+  airflow-webserver:
+    <<: *airflow-common
+    restart: always
+    command: airflow webserver
+    ports:
+      - "8080:8080"
+    depends_on:
+      - airflow-init
+
+  # 🟥 SCHEDULER
+  airflow-scheduler:
+    <<: *airflow-common
+    restart: always
+    command: airflow scheduler
+    depends_on:
+      - airflow-init
+
+  # 🔴 WORKER
+  airflow-worker:
+    <<: *airflow-common
+    restart: always
+    command: airflow celery worker
+    depends_on:
+      - airflow-init
+      - redis
+
+  # 🟠 TRIGGERER
+  airflow-triggerer:
+    <<: *airflow-common
+    restart: always
+    command: airflow triggerer
+    depends_on:
+      - airflow-init
+
+  # 🟦 SPARK MASTER
+  
+  # 🟦 SPARK MASTER
+  spark-master:
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    container_name: spark-master
+    restart: always
+    hostname: spark-master
+    environment:
+      PYSPARK_PYTHON: python3.11
+    volumes:
+      - ./jobs:/opt/spark/jobs
+      - ./data:/opt/airflow/data
+    ports:
+      - "7077:7077"   # Spark master port
+      - "8081:8080"   # Spark UI
+    command: >
+      /opt/spark/bin/spark-class
+      org.apache.spark.deploy.master.Master
+      --host spark-master
+      --port 7077
+      --webui-port 8080
+
+  # 🟩 SPARK WORKER
+  spark-worker:
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    container_name: spark-worker
+    restart: always
+    hostname: spark-worker
+    environment:
+      PYSPARK_PYTHON: python3.11
+    volumes:
+      - ./jobs:/opt/spark/jobs
+      - ./data:/opt/airflow/data
+    depends_on:
+      - spark-master
+    command: >
+      /opt/spark/bin/spark-class
+      org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077
+volumes:
+  minio_data:
+  pg_data:

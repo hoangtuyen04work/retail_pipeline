@@ -1,0 +1,170 @@
+[2026-05-17T15:31:42.000+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-05-17T15:31:42.099+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-17T15:15:00+00:00 [queued]>
+[2026-05-17T15:31:42.135+0000] {taskinstance.py:2613} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-17T15:15:00+00:00 [queued]>
+[2026-05-17T15:31:42.138+0000] {taskinstance.py:2866} INFO - Starting attempt 1 of 2
+[2026-05-17T15:31:42.188+0000] {taskinstance.py:2889} INFO - Executing <Task(SparkSubmitOperator): gold_aggregation> on 2026-05-17 15:15:00+00:00
+[2026-05-17T15:31:42.219+0000] {standard_task_runner.py:72} INFO - Started process 2586 to run task
+[2026-05-17T15:31:42.255+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'retail_sales_pipeline', 'gold_aggregation', 'scheduled__2026-05-17T15:15:00+00:00', '--job-id', '38', '--raw', '--subdir', 'DAGS_FOLDER/retail_pipeline_dag.py', '--cfg-path', '/tmp/tmpo_ev97td']
+[2026-05-17T15:31:42.303+0000] {standard_task_runner.py:105} INFO - Job 38: Subtask gold_aggregation
+[2026-05-17T15:31:42.688+0000] {task_command.py:467} INFO - Running <TaskInstance: retail_sales_pipeline.gold_aggregation scheduled__2026-05-17T15:15:00+00:00 [running]> on host 6bef09de22ed
+[2026-05-17T15:31:43.215+0000] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data_engineering' AIRFLOW_CTX_DAG_ID='retail_sales_pipeline' AIRFLOW_CTX_TASK_ID='gold_aggregation' AIRFLOW_CTX_EXECUTION_DATE='2026-05-17T15:15:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-17T15:15:00+00:00'
+[2026-05-17T15:31:43.222+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2026-05-17T15:31:43.345+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-05-17T15:31:43.360+0000] {spark_submit.py:366} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --jars /opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --packages io.delta:delta-spark_2.12:3.1.0 --name arrow-spark /opt/airflow/jobs/gold/job.py
+[2026-05-17T15:31:51.958+0000] {spark_submit.py:536} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-05-17T15:31:52.322+0000] {spark_submit.py:536} INFO - Ivy Default Cache set to: /home/airflow/.ivy2/cache
+[2026-05-17T15:31:52.324+0000] {spark_submit.py:536} INFO - The jars for the packages stored in: /home/airflow/.ivy2/jars
+[2026-05-17T15:31:52.332+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-05-17T15:31:52.337+0000] {spark_submit.py:536} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-db984b92-34a8-4297-9811-e774e19735f6;1.0
+[2026-05-17T15:31:52.339+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-17T15:31:52.923+0000] {spark_submit.py:536} INFO - found io.delta#delta-spark_2.12;3.1.0 in central
+[2026-05-17T15:31:52.965+0000] {spark_submit.py:536} INFO - found io.delta#delta-storage;3.1.0 in central
+[2026-05-17T15:31:52.995+0000] {spark_submit.py:536} INFO - found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-05-17T15:31:53.088+0000] {spark_submit.py:536} INFO - :: resolution report :: resolve 688ms :: artifacts dl 63ms
+[2026-05-17T15:31:53.107+0000] {spark_submit.py:536} INFO - :: modules in use:
+[2026-05-17T15:31:53.109+0000] {spark_submit.py:536} INFO - io.delta#delta-spark_2.12;3.1.0 from central in [default]
+[2026-05-17T15:31:53.118+0000] {spark_submit.py:536} INFO - io.delta#delta-storage;3.1.0 from central in [default]
+[2026-05-17T15:31:53.136+0000] {spark_submit.py:536} INFO - org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-05-17T15:31:53.138+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-17T15:31:53.168+0000] {spark_submit.py:536} INFO - |                  |            modules            ||   artifacts   |
+[2026-05-17T15:31:53.178+0000] {spark_submit.py:536} INFO - |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-05-17T15:31:53.183+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-17T15:31:53.186+0000] {spark_submit.py:536} INFO - |      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+[2026-05-17T15:31:53.195+0000] {spark_submit.py:536} INFO - ---------------------------------------------------------------------
+[2026-05-17T15:31:53.198+0000] {spark_submit.py:536} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-db984b92-34a8-4297-9811-e774e19735f6
+[2026-05-17T15:31:53.200+0000] {spark_submit.py:536} INFO - confs: [default]
+[2026-05-17T15:31:53.202+0000] {spark_submit.py:536} INFO - 0 artifacts copied, 3 already retrieved (0kB/29ms)
+[2026-05-17T15:31:56.029+0000] {spark_submit.py:536} INFO - 26/05/17 15:31:56 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-17T15:32:07.547+0000] {spark_submit.py:536} INFO - 26-05-17 15-32-07 - __main__ - INFO - Starting gold layer analytics (MERGE/UPSERT MODE)...
+[2026-05-17T15:32:08.209+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO SparkContext: Running Spark version 3.5.0
+[2026-05-17T15:32:08.214+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO SparkContext: OS info Linux, 5.15.146.1-microsoft-standard-WSL2, amd64
+[2026-05-17T15:32:08.233+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO SparkContext: Java version 17.0.19
+[2026-05-17T15:32:08.523+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO ResourceUtils: ==============================================================
+[2026-05-17T15:32:08.526+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-17T15:32:08.530+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO ResourceUtils: ==============================================================
+[2026-05-17T15:32:08.534+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO SparkContext: Submitted application: GoldAnalytics
+[2026-05-17T15:32:08.890+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-17T15:32:08.970+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-17T15:32:08.976+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:08 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-17T15:32:09.778+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:09 INFO SecurityManager: Changing view acls to: airflow
+[2026-05-17T15:32:09.795+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:09 INFO SecurityManager: Changing modify acls to: airflow
+[2026-05-17T15:32:09.797+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:09 INFO SecurityManager: Changing view acls groups to:
+[2026-05-17T15:32:09.799+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:09 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-17T15:32:09.802+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:09 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: airflow; groups with view permissions: EMPTY; users with modify permissions: airflow; groups with modify permissions: EMPTY
+[2026-05-17T15:32:11.014+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO Utils: Successfully started service 'sparkDriver' on port 44197.
+[2026-05-17T15:32:11.219+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-17T15:32:11.450+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-17T15:32:11.542+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-17T15:32:11.552+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-17T15:32:11.566+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-17T15:32:11.680+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c7b86b0f-35a9-40f9-8efd-f9ea30b717d7
+[2026-05-17T15:32:11.751+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-17T15:32:11.830+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:11 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-17T15:32:12.811+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:12 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-05-17T15:32:14.015+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+[2026-05-17T15:32:14.148+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+[2026-05-17T15:32:14.497+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO SparkContext: Added JAR file:///opt/spark/jars/hadoop-aws-3.3.4.jar at spark://6bef09de22ed:44197/jars/hadoop-aws-3.3.4.jar with timestamp 1779031928158
+[2026-05-17T15:32:14.510+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO SparkContext: Added JAR file:///opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar at spark://6bef09de22ed:44197/jars/aws-java-sdk-bundle-1.12.262.jar with timestamp 1779031928158
+[2026-05-17T15:32:14.514+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar at spark://6bef09de22ed:44197/jars/io.delta_delta-spark_2.12-3.1.0.jar with timestamp 1779031928158
+[2026-05-17T15:32:14.522+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar at spark://6bef09de22ed:44197/jars/io.delta_delta-storage-3.1.0.jar with timestamp 1779031928158
+[2026-05-17T15:32:14.565+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO SparkContext: Added JAR file:///home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://6bef09de22ed:44197/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1779031928158
+[2026-05-17T15:32:14.568+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar at spark://6bef09de22ed:44197/files/io.delta_delta-spark_2.12-3.1.0.jar with timestamp 1779031928158
+[2026-05-17T15:32:14.592+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:14 INFO Utils: Copying /home/airflow/.ivy2/jars/io.delta_delta-spark_2.12-3.1.0.jar to /tmp/spark-069aec97-5402-4336-8013-da88a88d7c36/userFiles-62d80d3d-fb0d-4def-a28c-0764cd33f4ff/io.delta_delta-spark_2.12-3.1.0.jar
+[2026-05-17T15:32:15.323+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:15 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar at spark://6bef09de22ed:44197/files/io.delta_delta-storage-3.1.0.jar with timestamp 1779031928158
+[2026-05-17T15:32:15.328+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:15 INFO Utils: Copying /home/airflow/.ivy2/jars/io.delta_delta-storage-3.1.0.jar to /tmp/spark-069aec97-5402-4336-8013-da88a88d7c36/userFiles-62d80d3d-fb0d-4def-a28c-0764cd33f4ff/io.delta_delta-storage-3.1.0.jar
+[2026-05-17T15:32:15.379+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:15 INFO SparkContext: Added file file:///home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://6bef09de22ed:44197/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1779031928158
+[2026-05-17T15:32:15.418+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:15 INFO Utils: Copying /home/airflow/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-069aec97-5402-4336-8013-da88a88d7c36/userFiles-62d80d3d-fb0d-4def-a28c-0764cd33f4ff/org.antlr_antlr4-runtime-4.9.3.jar
+[2026-05-17T15:32:16.114+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:16 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+[2026-05-17T15:32:16.391+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:16 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 119 ms (0 ms spent in bootstraps)
+[2026-05-17T15:32:17.620+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20260517153217-0009
+[2026-05-17T15:32:17.674+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33801.
+[2026-05-17T15:32:17.696+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO NettyBlockTransferService: Server created on 6bef09de22ed:33801
+[2026-05-17T15:32:17.711+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-17T15:32:17.727+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 6bef09de22ed, 33801, None)
+[2026-05-17T15:32:17.770+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO BlockManagerMasterEndpoint: Registering block manager 6bef09de22ed:33801 with 434.4 MiB RAM, BlockManagerId(driver, 6bef09de22ed, 33801, None)
+[2026-05-17T15:32:17.786+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 6bef09de22ed, 33801, None)
+[2026-05-17T15:32:17.814+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:17 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 6bef09de22ed, 33801, None)
+[2026-05-17T15:32:19.853+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:19 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+[2026-05-17T15:32:23.815+0000] {spark_submit.py:536} INFO - 26-05-17 15-32-23 - commons.utils - INFO - Spark session created: GoldAnalytics
+[2026-05-17T15:32:23.844+0000] {spark_submit.py:536} INFO - 26-05-17 15-32-23 - __main__ - INFO - Reading from: s3a://warehouse/silver
+[2026-05-17T15:32:33.646+0000] {spark_submit.py:536} INFO - 26/05/17 15:32:33 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-05-17T15:33:13.728+0000] {spark_submit.py:536} INFO - 26/05/17 15:33:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:33:28.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:33:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:33:43.726+0000] {spark_submit.py:536} INFO - 26/05/17 15:33:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:33:58.727+0000] {spark_submit.py:536} INFO - 26/05/17 15:33:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:34:13.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:34:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:34:28.726+0000] {spark_submit.py:536} INFO - 26/05/17 15:34:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:34:43.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:34:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:34:58.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:34:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:35:13.730+0000] {spark_submit.py:536} INFO - 26/05/17 15:35:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:35:28.738+0000] {spark_submit.py:536} INFO - 26/05/17 15:35:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:35:43.734+0000] {spark_submit.py:536} INFO - 26/05/17 15:35:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:35:58.873+0000] {spark_submit.py:536} INFO - 26/05/17 15:35:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:35:59.988+0000] {job.py:229} INFO - Heartbeat recovered after 12.77 seconds
+[2026-05-17T15:36:07.539+0000] {job.py:229} INFO - Heartbeat recovered after 13.70 seconds
+[2026-05-17T15:36:13.726+0000] {spark_submit.py:536} INFO - 26/05/17 15:36:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:36:28.726+0000] {spark_submit.py:536} INFO - 26/05/17 15:36:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:36:43.832+0000] {spark_submit.py:536} INFO - 26/05/17 15:36:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:36:58.727+0000] {spark_submit.py:536} INFO - 26/05/17 15:36:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:37:15.203+0000] {spark_submit.py:536} INFO - 26/05/17 15:37:15 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:37:29.109+0000] {spark_submit.py:536} INFO - 26/05/17 15:37:29 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:37:38.738+0000] {job.py:229} INFO - Heartbeat recovered after 30.08 seconds
+[2026-05-17T15:37:43.733+0000] {spark_submit.py:536} INFO - 26/05/17 15:37:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:37:44.328+0000] {job.py:229} INFO - Heartbeat recovered after 14.87 seconds
+[2026-05-17T15:37:58.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:37:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:38:13.724+0000] {spark_submit.py:536} INFO - 26/05/17 15:38:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:38:28.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:38:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:38:43.724+0000] {spark_submit.py:536} INFO - 26/05/17 15:38:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:38:59.958+0000] {spark_submit.py:536} INFO - 26/05/17 15:38:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:39:13.596+0000] {job.py:229} INFO - Heartbeat recovered after 23.33 seconds
+[2026-05-17T15:39:13.732+0000] {spark_submit.py:536} INFO - 26/05/17 15:39:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:39:28.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:39:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:39:43.732+0000] {spark_submit.py:536} INFO - 26/05/17 15:39:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:39:58.748+0000] {spark_submit.py:536} INFO - 26/05/17 15:39:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:40:13.734+0000] {spark_submit.py:536} INFO - 26/05/17 15:40:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:40:28.739+0000] {spark_submit.py:536} INFO - 26/05/17 15:40:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:40:43.729+0000] {spark_submit.py:536} INFO - 26/05/17 15:40:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:40:58.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:40:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:41:13.729+0000] {spark_submit.py:536} INFO - 26/05/17 15:41:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:41:28.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:41:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:41:43.728+0000] {spark_submit.py:536} INFO - 26/05/17 15:41:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:41:58.825+0000] {spark_submit.py:536} INFO - 26/05/17 15:41:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:42:13.862+0000] {spark_submit.py:536} INFO - 26/05/17 15:42:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:42:18.841+0000] {job.py:229} INFO - Heartbeat recovered after 14.51 seconds
+[2026-05-17T15:42:28.735+0000] {spark_submit.py:536} INFO - 26/05/17 15:42:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:42:43.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:42:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:42:58.724+0000] {spark_submit.py:536} INFO - 26/05/17 15:42:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:43:13.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:43:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:43:28.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:43:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:43:43.733+0000] {spark_submit.py:536} INFO - 26/05/17 15:43:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:43:58.727+0000] {spark_submit.py:536} INFO - 26/05/17 15:43:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:44:13.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:44:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:44:28.725+0000] {spark_submit.py:536} INFO - 26/05/17 15:44:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:44:43.724+0000] {spark_submit.py:536} INFO - 26/05/17 15:44:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:44:58.728+0000] {spark_submit.py:536} INFO - 26/05/17 15:44:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:45:13.730+0000] {spark_submit.py:536} INFO - 26/05/17 15:45:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:45:28.732+0000] {spark_submit.py:536} INFO - 26/05/17 15:45:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:45:43.923+0000] {spark_submit.py:536} INFO - 26/05/17 15:45:43 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:45:58.746+0000] {spark_submit.py:536} INFO - 26/05/17 15:45:58 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:46:13.728+0000] {spark_submit.py:536} INFO - 26/05/17 15:46:13 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:46:28.729+0000] {spark_submit.py:536} INFO - 26/05/17 15:46:28 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+[2026-05-17T15:47:14.395+0000] {job.py:229} INFO - Heartbeat recovered after 18.95 seconds
+[2026-05-17T15:47:58.674+0000] {job.py:229} INFO - Heartbeat recovered after 16.36 seconds
+[2026-05-17T15:48:08.481+0000] {spark_submit.py:536} INFO - 26/05/17 15:48:08 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-05-17T15:48:59.349+0000] {spark_submit.py:536} INFO - 26-05-17 15-48-59 - commons.utils - INFO - Silver data stats - Rows: 338, Columns: 18
+[2026-05-17T15:48:59.352+0000] {spark_submit.py:536} INFO - 26-05-17 15-48-59 - __main__ - INFO - Calculating metrics...
+[2026-05-17T15:48:59.396+0000] {spark_submit.py:536} INFO - 26-05-17 15-48-59 - __main__ - INFO - Aggregating daily metrics...
+[2026-05-17T15:48:59.458+0000] {spark_submit.py:536} INFO - 26-05-17 15-48-59 - __main__ - INFO - Aggregating category metrics...
+[2026-05-17T15:48:59.511+0000] {spark_submit.py:536} INFO - 26-05-17 15-48-59 - __main__ - INFO - Aggregating city metrics...
+[2026-05-17T15:48:59.562+0000] {spark_submit.py:536} INFO - 26-05-17 15-48-59 - __main__ - INFO - Writing daily metrics to: s3a://warehouse/gold/daily_metrics
+[2026-05-17T15:49:13.491+0000] {spark_submit.py:536} INFO - 26-05-17 15-49-13 - __main__ - INFO - Writing category metrics to: s3a://warehouse/gold/category_metrics
+[2026-05-17T15:49:20.425+0000] {spark_submit.py:536} INFO - 26-05-17 15-49-20 - __main__ - INFO - Writing city metrics to: s3a://warehouse/gold/city_metrics
+[2026-05-17T15:49:51.813+0000] {spark_submit.py:536} INFO - 26-05-17 15-49-51 - commons.utils - INFO - Daily metrics (incremental batch) stats - Rows: 299, Columns: 5
+[2026-05-17T15:49:52.793+0000] {spark_submit.py:536} INFO - 26-05-17 15-49-52 - commons.utils - INFO - Category metrics (incremental batch) stats - Rows: 5, Columns: 5
+[2026-05-17T15:49:53.773+0000] {spark_submit.py:536} INFO - 26-05-17 15-49-53 - commons.utils - INFO - City metrics (incremental batch) stats - Rows: 10, Columns: 5
+[2026-05-17T15:49:53.775+0000] {spark_submit.py:536} INFO - 26-05-17 15-49-53 - __main__ - INFO - Gold layer analytics completed successfully
+[2026-05-17T15:49:56.426+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-05-17T15:49:56.446+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=retail_sales_pipeline, task_id=gold_aggregation, run_id=scheduled__2026-05-17T15:15:00+00:00, execution_date=20260517T151500, start_date=20260517T153142, end_date=20260517T154956
+[2026-05-17T15:49:56.875+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-05-17T15:49:57.398+0000] {taskinstance.py:3895} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-05-17T15:49:57.410+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
